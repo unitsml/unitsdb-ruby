@@ -2,6 +2,7 @@
 
 module Unitsdb
   class Unit < Lutaml::Model::Serializable
+    include Unitsdb::LocalizedNames
     attribute :identifiers, Identifier, collection: true
     attribute :short, :string
     attribute :root, :boolean

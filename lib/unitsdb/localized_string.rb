@@ -5,6 +5,11 @@ module Unitsdb
   class LocalizedString < Lutaml::Model::Serializable
     attribute :value, :string
     attribute :lang, :string
+    attribute :primary, :boolean
+
+    def primary?
+      primary
+    end
 
     def to_s
       "#{value} (#{lang})"

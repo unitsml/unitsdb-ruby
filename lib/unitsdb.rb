@@ -16,6 +16,7 @@ module Unitsdb
   # Leaf models
   autoload :Identifier, "unitsdb/identifier"
   autoload :LocalizedString, "unitsdb/localized_string"
+  autoload :LocalizedNames, "unitsdb/localized_names"
   autoload :SymbolPresentations, "unitsdb/symbol_presentations"
   autoload :ScaleProperties, "unitsdb/scale_properties"
 

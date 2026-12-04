@@ -2,6 +2,8 @@
 
 module Unitsdb
   class Quantity < Lutaml::Model::Serializable
+    include Unitsdb::LocalizedNames
+
     attribute :identifiers, Identifier, collection: true
     attribute :quantity_type, :string
     attribute :names, LocalizedString, collection: true

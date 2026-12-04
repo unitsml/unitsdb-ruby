@@ -2,6 +2,8 @@
 
 module Unitsdb
   class Dimension < Lutaml::Model::Serializable
+    include Unitsdb::LocalizedNames
+
     attribute :identifiers, Identifier, collection: true
     attribute :dimensionless, :boolean
     attribute :length, DimensionDetails

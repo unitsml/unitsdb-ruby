@@ -17,7 +17,7 @@ RSpec.describe Unitsdb::LocalizedNames do
     flagged = Marshal.load(Marshal.dump(unit_hash))
     flagged["names"] = [
       { "value" => "metre", "lang" => "en" },
-      { "value" => "meter", "lang" => "en", "primary" => true }
+      { "value" => "meter", "lang" => "en", "primary" => true },
     ]
     unit = Unitsdb::Unit.from_yaml(flagged.to_yaml)
     expect(unit.primary_name("en")&.value).to eq("meter")

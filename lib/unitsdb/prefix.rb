@@ -3,6 +3,7 @@
 module Unitsdb
   class Prefix < Lutaml::Model::Serializable
     include Unitsdb::LocalizedNames
+
     attribute :identifiers, Identifier, collection: true
     attribute :names, LocalizedString, collection: true
     attribute :short, :string

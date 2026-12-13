@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
 module Unitsdb
-  VERSION = "2.2.16"
+  VERSION = "2.2.17"
 
   # The version of the bundled UnitsDB data (from the data/ submodule).
   # This version corresponds to a tag/commit in https://github.com/unitsml/unitsdb.
-  UNITS_DATA_VERSION = "2.2.2"
+  UNITS_DATA_VERSION = "2.2.3"
 end

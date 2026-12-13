@@ -6,6 +6,9 @@ module Unitsdb
 
     attribute :identifiers, Identifier, collection: true
     attribute :short, :string
+    # "historic" marks a dated realization of a unit that carries the
+    # symbol of the unit in force; absent means current.
+    attribute :status, :string
     attribute :root, :boolean
     attribute :prefixed, :boolean
     attribute :dimension_reference, DimensionReference

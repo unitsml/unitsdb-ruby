@@ -14,6 +14,3 @@ jobs:
     uses: metanorma/ci/.github/workflows/dependent-rake.yml@main
     with:
       command: bundle exec rspec
-      # Wave: test the unitsml-ruby branch that resolves the historic
-      # symbols, until it merges and releases (chore/unitsdb-v2.2.4).
-      before-setup-ruby: git fetch --quiet origin chore/unitsdb-v2.2.4 && git checkout --quiet FETCH_HEAD

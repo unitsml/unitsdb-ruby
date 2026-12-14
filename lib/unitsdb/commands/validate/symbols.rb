@@ -13,7 +13,8 @@ module Unitsdb
       # adopts the stricter contract can gate on it.
       class Symbols < Unitsdb::Commands::Base
         def run
-          units = Array(load_database.units&.units)
+          loaded = load_database.units
+          units = loaded.is_a?(Unitsdb::Units) ? loaded.units : Array(loaded)
           collisions, contested, current, historic = audit(units)
 
           puts "Checked #{units.size} units (#{current.size} current, " \
@@ -34,7 +35,10 @@ module Unitsdb
             contested.each { |token, short| puts "  '#{token}': #{short}" }
           end
 
-          exit 1 if @options[:strict] && !collisions.empty?
+          if @options[:strict] && !collisions.empty?
+            raise Unitsdb::Errors::ValidationError,
+                  "#{collisions.size} symbol token(s) are claimed by more than one current unit"
+          end
         rescue Unitsdb::Errors::DatabaseError => e
           raise Unitsdb::Errors::ValidationError,
                 "Failed to validate symbols: #{e.message}"

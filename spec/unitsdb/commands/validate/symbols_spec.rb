@@ -3,7 +3,6 @@
 require "spec_helper"
 require "unitsdb/cli"
 
-StubCollection = Struct.new(:units)
 StubDatabase = Struct.new(:units)
 
 RSpec.describe Unitsdb::Commands::Validate::Symbols do
@@ -46,13 +45,14 @@ RSpec.describe Unitsdb::Commands::Validate::Symbols do
   it "exits non-zero under --strict only when a current collision exists" do
     loading = lambda do |units|
       Class.new(described_class) do
-        define_method(:load_database) { |_path = nil| StubDatabase.new(StubCollection.new(units)) }
+        define_method(:load_database) { |_path = nil| StubDatabase.new(units) }
       end
     end
 
     collided = loading.call([unit("stere", %w[st]), unit("stone", %w[st])])
       .new(database: "unused", strict: true)
-    expect { collided.run }.to raise_error(SystemExit) { |error| expect(error.status).to eq(1) }
+    expect { collided.run }.to raise_error(Unitsdb::Errors::ValidationError,
+                                           /claimed by more than one current unit/)
 
     clean = loading.call([unit("meter", %w[m]), unit("meter_1983", %w[m], status: "historic")])
       .new(database: "unused", strict: true)

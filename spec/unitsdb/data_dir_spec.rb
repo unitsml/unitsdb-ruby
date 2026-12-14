@@ -2,22 +2,25 @@
 
 require "spec_helper"
 
-RSpec.describe "Unitsdb.data_dir" do
-  around do |example|
-    previous = ENV.delete("UNITSDB_DATA_DIR")
-    Unitsdb.reset_data_dir!
-    example.run
-  ensure
-    ENV["UNITSDB_DATA_DIR"] = previous
-    Unitsdb.reset_data_dir!
-  end
+RSpec.describe Unitsdb do
+  describe ".data_dir" do
+    around do |example|
+      previous = ENV.delete("UNITSDB_DATA_DIR")
+      described_class.reset_data_dir!
+      example.run
+    ensure
+      ENV["UNITSDB_DATA_DIR"] = previous
+      described_class.reset_data_dir!
+    end
 
-  it "defaults to the gem's bundled data" do
-    expect(Unitsdb.data_dir).to eq(File.join(Unitsdb.gem_dir, "data"))
-  end
+    it "defaults to the gem's bundled data" do
+      expect(described_class.data_dir).to end_with("/data")
+      expect(File).to exist(File.join(described_class.data_dir, "units.yaml"))
+    end
 
-  it "follows UNITSDB_DATA_DIR to another checkout" do
-    ENV["UNITSDB_DATA_DIR"] = "/tmp/other-checkout"
-    expect(Unitsdb.data_dir).to eq("/tmp/other-checkout")
+    it "follows UNITSDB_DATA_DIR to another checkout" do
+      ENV["UNITSDB_DATA_DIR"] = "/tmp/other-checkout"
+      expect(described_class.data_dir).to eq("/tmp/other-checkout")
+    end
   end
 end

@@ -7,6 +7,7 @@ module Unitsdb
       autoload :QudtReferences, "unitsdb/commands/validate/qudt_references"
       autoload :References, "unitsdb/commands/validate/references"
       autoload :SiReferences, "unitsdb/commands/validate/si_references"
+      autoload :Symbols, "unitsdb/commands/validate/symbols"
       autoload :UcumReferences, "unitsdb/commands/validate/ucum_references"
     end
 
@@ -55,6 +56,17 @@ module Unitsdb
 
       def ucum_references
         run_command(Commands::Validate::UcumReferences, options)
+      end
+
+      desc "symbols",
+           "Audit the symbol namespace: tokens claimed by more than one current unit"
+      option :database, type: :string, required: true, aliases: "-d",
+                        desc: "Path to UnitsDB database (required)"
+      option :strict, type: :boolean, default: false,
+                      desc: "Exit non-zero when a token is claimed by more than one current unit"
+
+      def symbols
+        run_command(Commands::Validate::Symbols, options)
       end
     end
   end

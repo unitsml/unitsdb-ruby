@@ -90,6 +90,24 @@ RSpec.describe Unitsdb::Cli do
 
       expect(output[:output]).to match(/duplicate 'short'|duplicate 'id'|No duplicate/i)
     end
+
+    it "audits the symbol namespace and reports the historic claims" do
+      output = capture_output do
+        described_class.start(%W[validate symbols -d #{database_path}])
+      end
+
+      expect(output[:output]).to include("current, 13 historic")
+      expect(output[:output]).to include("Historic units claiming a current unit's token")
+      expect(output[:output]).to include("'m': meter_1983")
+    end
+
+    it "fails under --strict on a token two current units claim" do
+      expect do
+        capture_output do
+          described_class.start(%W[validate symbols -d #{database_path} --strict])
+        end
+      end.to raise_error(SystemExit) { |error| expect(error.status).to eq(1) }
+    end
   end
 
   describe "--trace" do

@@ -124,9 +124,17 @@ module Unitsdb
   ].freeze
 
   class << self
-    # Returns the path to the bundled data directory containing YAML files
+    # Returns the path to the bundled data directory containing YAML files.
+    # UNITSDB_DATA_DIR points at another checkout instead — a data pull
+    # request's CI sweeps its own YAML through the released model.
     def data_dir
-      @data_dir ||= File.join(gem_dir, "data")
+      @data_dir ||= ENV["UNITSDB_DATA_DIR"] || File.join(gem_dir, "data")
+    end
+
+    # Forgets the resolved data directory so the next read follows
+    # UNITSDB_DATA_DIR again (a switched checkout; specs).
+    def reset_data_dir!
+      @data_dir = nil
     end
 
     # Returns a pre-loaded Database instance from the bundled data

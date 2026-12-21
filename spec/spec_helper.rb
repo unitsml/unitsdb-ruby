@@ -33,6 +33,6 @@ end
 require "lutaml/model"
 # Configure LutaML adapters
 Lutaml::Model::Config.configure do |config|
-  config.xml_adapter_type = :nokogiri
+  config.xml_adapter_type = :moxml
   config.yaml_adapter_type = :standard_yaml
 end

@@ -68,11 +68,8 @@ module Unitsdb
   autoload :UcumNamespace, "unitsdb/ucum"
   autoload :UcumFile, "unitsdb/ucum"
 
-  # CLI and Commands pull in Thor, which doesn't run under Opal.
-  unless RUBY_ENGINE == "opal"
-    autoload :Cli, "unitsdb/cli"
-    autoload :Commands, "unitsdb/commands"
-  end
+  autoload :Cli, "unitsdb/cli"
+  autoload :Commands, "unitsdb/commands"
 
   # Constants eagerly loaded so Lutaml::Model type registrations are
   # complete before Config.build_registry iterates them. Listed

@@ -6,8 +6,6 @@ source "https://rubygems.org"
 gemspec
 
 gem "canon"
-gem "nokogiri"
-gem "opal", "~> 1.8"
 gem "rake"
 gem "rspec"
 gem "rubocop"

@@ -120,32 +120,41 @@ module Unitsdb
     UcumFile
   ].freeze
 
+  # Per-Ractor/per-thread memo storage. Class instance variables cannot be
+  # written from a non-main Ractor, while Thread.current[] is isolated per
+  # Ractor and per thread.
+  CACHE_SLOT = :__unitsdb_module_cache__
+
   class << self
     # Returns the path to the bundled data directory containing YAML files.
     # UNITSDB_DATA_DIR points at another checkout instead — a data pull
     # request's CI sweeps its own YAML through the released model.
     def data_dir
-      @data_dir ||= ENV["UNITSDB_DATA_DIR"] || File.join(gem_dir, "data")
+      cache[:data_dir] ||= ENV["UNITSDB_DATA_DIR"] || File.join(gem_dir, "data")
     end
 
     # Forgets the resolved data directory so the next read follows
     # UNITSDB_DATA_DIR again (a switched checkout; specs).
     def reset_data_dir!
-      @data_dir = nil
+      Thread.current[CACHE_SLOT]&.delete(:data_dir)
     end
 
     # Returns a pre-loaded Database instance from the bundled data
     def database(context: Config.context_id)
       context_id = context.to_sym
-      Config.ensure_default_context! if context_id == Config.context_id
-      klass = Config.resolve_type(:database, context: context_id)
+      if Config.main_ractor?
+        Config.ensure_default_context! if context_id == Config.context_id
+        klass = Config.resolve_type(:database, context: context_id)
+      else
+        klass = Config.registered_models[:database] || Unitsdb::Database
+      end
       databases[context_id] ||= klass.from_db(data_dir, context: context_id)
     end
 
     # Drop the memoized Database instances so the next `database` call
     # reloads from disk. Specs use this between examples.
     def reset_database_cache!
-      @databases = nil
+      Thread.current[CACHE_SLOT]&.delete(:databases)
     end
 
     # Force every autoloaded model to load AND register itself with
@@ -165,6 +174,10 @@ module Unitsdb
 
     private
 
+    def cache
+      Thread.current[CACHE_SLOT] ||= {}
+    end
+
     def model_id_for(klass)
       klass.name.split("::").last
         .gsub(/([A-Z]+)([A-Z][a-z])/, '\1_\2')
@@ -174,11 +187,11 @@ module Unitsdb
     end
 
     def databases
-      @databases ||= {}
+      cache[:databases] ||= {}
     end
 
     def gem_dir
-      @gem_dir ||= File.dirname(__dir__)
+      cache[:gem_dir] ||= File.dirname(__dir__)
     end
   end
 end

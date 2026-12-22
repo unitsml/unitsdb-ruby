@@ -3,12 +3,20 @@
 module Unitsdb
   class Config
     CONTEXT_ID = :unitsdb_v2
+    STATE_SLOT = :__unitsdb_config_state__
 
     class << self
       # The currently-active default context id. Config-populated
       # contexts are created on demand under this id.
       def context_id
-        @context_id ||= CONTEXT_ID
+        state[:context_id] ||= CONTEXT_ID
+      end
+
+      # Ractors cannot use Lutaml::Model::GlobalContext's singleton state;
+      # the main Ractor keeps the context-backed path and workers use the
+      # direct class-literal model path.
+      def main_ractor?
+        !defined?(Ractor) || Ractor.current == Ractor.main
       end
 
       # ---------------------------------------------------------------
@@ -23,7 +31,7 @@ module Unitsdb
       end
 
       def registered_models
-        @registered_models ||= {}
+        state[:registered_models] ||= {}
       end
 
       # Bulk-register models from a hash. Reads back through
@@ -72,7 +80,7 @@ module Unitsdb
       end
 
       def explicit_registers
-        @explicit_registers ||= {}
+        state[:explicit_registers] ||= {}
       end
 
       # ---------------------------------------------------------------
@@ -160,14 +168,14 @@ module Unitsdb
         {
           registered_models: registered_models.dup,
           explicit_registers: explicit_registers.dup,
-          context_id: @context_id,
+          context_id: state[:context_id],
         }
       end
 
       def restore_state(snapshot)
-        @registered_models = snapshot[:registered_models]
-        @explicit_registers = snapshot[:explicit_registers]
-        @context_id = snapshot[:context_id]
+        state[:registered_models] = snapshot[:registered_models]
+        state[:explicit_registers] = snapshot[:explicit_registers]
+        state[:context_id] = snapshot[:context_id]
       end
 
       # Run a block against a fresh Lutaml global context, then
@@ -179,6 +187,12 @@ module Unitsdb
       ensure
         restore_state(snapshot) if snapshot
         Lutaml::Model::GlobalContext.reset!
+      end
+
+      private
+
+      def state
+        Thread.current[STATE_SLOT] ||= {}
       end
     end
   end

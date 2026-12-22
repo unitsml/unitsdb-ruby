@@ -3,6 +3,34 @@
 require "lutaml/model"
 
 module Unitsdb
+  # Ruby 4.1 forbids class_eval on classes created by the main Ractor.
+  # Lutaml's per-Ractor default-method caches miss the method the main
+  # Ractor already compiled and recompile it; reuse the existing method
+  # when present so worker Ractors stay read-only.
+  module LutamlRactorDefaultsCompat
+    def compiled_state_defaults_name!(register_id)
+      method_name = :"__init_state_defaults_#{register_id}"
+      return method_name if method_defined?(method_name)
+
+      super
+    end
+
+    def sparse_state_defaults_name!(register_id)
+      method_name = :"__init_sparse_state_defaults_#{register_id}"
+      return method_name if method_defined?(method_name)
+
+      super
+    end
+
+    def walk_state_defaults_name!(register_id)
+      method_name = :"__init_walk_state_defaults_#{register_id}"
+      return method_name if method_defined?(method_name)
+
+      super
+    end
+  end
+
+  Lutaml::Model::Serialize::ClassMethods.prepend(LutamlRactorDefaultsCompat)
   # All model constants are autoloaded from their respective files.
   # Config.build_registry triggers `eager_load_models!` so the type
   # registry is complete before iteration — otherwise autoload would

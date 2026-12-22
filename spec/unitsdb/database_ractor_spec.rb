@@ -24,20 +24,22 @@ RSpec.describe Unitsdb::Database do
       expected_prefixes = Unitsdb.database.prefixes.length
 
       results = Array.new(2) do |index|
-        Ractor.new(index) do |position|
-          database = Unitsdb.database
-          meter = database.units.find do |unit|
-            unit.identifiers.any? { |identifier| identifier.id == "NISTu1" }
-          end
-          first_identifier = meter&.identifiers&.first
-          [
-            position,
-            database.units.length,
-            database.prefixes.length,
-            first_identifier&.id,
-          ]
-        end
-      end.map { |ractor| ractor_value(ractor) }
+        ractor_value(
+          Ractor.new(index) do |position|
+            database = Unitsdb.database
+            meter = database.units.find do |unit|
+              unit.identifiers.any? { |identifier| identifier.id == "NISTu1" }
+            end
+            first_identifier = meter&.identifiers&.first
+            [
+              position,
+              database.units.length,
+              database.prefixes.length,
+              first_identifier&.id,
+            ]
+          end,
+        )
+      end
 
       expect(results).to eq(
         [
@@ -49,15 +51,17 @@ RSpec.describe Unitsdb::Database do
 
     it "does not share mutable model registries across Ractors" do
       results = Array.new(2) do |index|
-        Ractor.new(index) do |position|
-          registry = Unitsdb::Config.registered_models
-          registry[:ractor_probe] = Unitsdb::Unit if position.zero?
-          [
-            position,
-            registry.key?(:ractor_probe),
-          ]
-        end
-      end.map { |ractor| ractor_value(ractor) }
+        ractor_value(
+          Ractor.new(index) do |position|
+            registry = Unitsdb::Config.registered_models
+            registry[:ractor_probe] = Unitsdb::Unit if position.zero?
+            [
+              position,
+              registry.key?(:ractor_probe),
+            ]
+          end,
+        )
+      end
 
       expect(results).to eq(
         [

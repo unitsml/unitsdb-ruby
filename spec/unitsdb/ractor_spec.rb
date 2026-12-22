@@ -7,6 +7,10 @@ RSpec.describe "UnitsDB Ractor compatibility" do
     skip "Ractor is required" unless defined?(Ractor) && Ractor.respond_to?(:new)
   end
 
+  def ractor_value(ractor)
+    ractor.respond_to?(:value) ? ractor.value : ractor.take
+  end
+
   around do |example|
     Unitsdb.reset_database_cache!
     Lutaml::Model::GlobalContext.reset!
@@ -33,7 +37,7 @@ RSpec.describe "UnitsDB Ractor compatibility" do
           meter&.identifiers&.first&.id,
         ]
       end
-    end.map(&:value)
+    end.map { |ractor| ractor_value(ractor) }
 
     expect(results).to eq([
       [0, expected_units, expected_prefixes, "NISTu1"],
@@ -51,7 +55,7 @@ RSpec.describe "UnitsDB Ractor compatibility" do
           registry.key?(:ractor_probe),
         ]
       end
-    end.map(&:value)
+    end.map { |ractor| ractor_value(ractor) }
 
     expect(results).to eq([
       [0, true],

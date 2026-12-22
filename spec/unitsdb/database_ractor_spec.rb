@@ -53,7 +53,7 @@ RSpec.describe Unitsdb::Database do
       results = Array.new(2) do |index|
         Ractor.new(index) do |position|
           registry = Unitsdb::Config.registered_models
-          registry[:ractor_probe] = Class.new(Unitsdb::Unit) if position.zero?
+          registry[:ractor_probe] = Unitsdb::Unit if position.zero?
           [
             position,
             registry.key?(:ractor_probe),

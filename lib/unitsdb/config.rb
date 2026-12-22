@@ -12,6 +12,13 @@ module Unitsdb
         state[:context_id] ||= CONTEXT_ID
       end
 
+      # Ractors cannot use Lutaml::Model::GlobalContext's singleton state;
+      # the main Ractor keeps the context-backed path and workers use the
+      # direct class-literal model path.
+      def main_ractor?
+        !defined?(Ractor) || Ractor.current == Ractor.main
+      end
+
       # ---------------------------------------------------------------
       # Model registry
       # ---------------------------------------------------------------

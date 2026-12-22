@@ -142,8 +142,12 @@ module Unitsdb
     # Returns a pre-loaded Database instance from the bundled data
     def database(context: Config.context_id)
       context_id = context.to_sym
-      Config.ensure_default_context! if context_id == Config.context_id
-      klass = Config.resolve_type(:database, context: context_id)
+      if Config.main_ractor?
+        Config.ensure_default_context! if context_id == Config.context_id
+        klass = Config.resolve_type(:database, context: context_id)
+      else
+        klass = Config.registered_models[:database] || Unitsdb::Database
+      end
       databases[context_id] ||= klass.from_db(data_dir, context: context_id)
     end
 

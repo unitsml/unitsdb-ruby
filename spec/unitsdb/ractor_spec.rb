@@ -1,0 +1,61 @@
+# frozen_string_literal: true
+
+require "spec_helper"
+
+RSpec.describe "UnitsDB Ractor compatibility" do
+  before do
+    skip "Ractor is required" unless defined?(Ractor) && Ractor.respond_to?(:new)
+  end
+
+  around do |example|
+    Unitsdb.reset_database_cache!
+    Lutaml::Model::GlobalContext.reset!
+    example.run
+  ensure
+    Unitsdb.reset_database_cache!
+    Lutaml::Model::GlobalContext.reset!
+  end
+
+  it "loads and queries the database in worker Ractors" do
+    expected_units = Unitsdb.database.units.length
+    expected_prefixes = Unitsdb.database.prefixes.length
+
+    results = 2.times.map do |index|
+      Ractor.new(index) do |position|
+        database = Unitsdb.database
+        meter = database.units.find do |unit|
+          unit.identifiers.any? { |identifier| identifier.id == "NISTu1" }
+        end
+        [
+          position,
+          database.units.length,
+          database.prefixes.length,
+          meter&.identifiers&.first&.id,
+        ]
+      end
+    end.map(&:value)
+
+    expect(results).to eq([
+      [0, expected_units, expected_prefixes, "NISTu1"],
+      [1, expected_units, expected_prefixes, "NISTu1"],
+    ])
+  end
+
+  it "does not share mutable model registries across Ractors" do
+    results = 2.times.map do |index|
+      Ractor.new(index) do |position|
+        registry = Unitsdb::Config.registered_models
+        registry[:ractor_probe] = Class.new(Unitsdb::Unit) if position.zero?
+        [
+          position,
+          registry.key?(:ractor_probe),
+        ]
+      end
+    end.map(&:value)
+
+    expect(results).to eq([
+      [0, true],
+      [1, false],
+    ])
+  end
+end

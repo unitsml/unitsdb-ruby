@@ -10,11 +10,9 @@ RSpec.describe Unitsdb::Database do
 
     around do |example|
       Unitsdb.reset_database_cache!
-      Lutaml::Model::GlobalContext.reset!
       example.run
     ensure
       Unitsdb.reset_database_cache!
-      Lutaml::Model::GlobalContext.reset!
     end
 
     def ractor_value(ractor)

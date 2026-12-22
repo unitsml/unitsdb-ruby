@@ -27,6 +27,7 @@ module Unitsdb
       # `models=` is a thin enumerator over this.
       def register_model(klass, id:)
         registered_models[id.to_sym] = klass
+        LutamlRactorDefaultsCompat.prewarm(klass)
         klass
       end
 

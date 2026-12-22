@@ -28,6 +28,16 @@ module Unitsdb
 
       super
     end
+
+    def self.prewarm(klass)
+      return unless defined?(Ractor) && Ractor.current == Ractor.main
+      return unless klass.is_a?(Class) &&
+        klass <= ::Lutaml::Model::Serializable
+
+      klass.compiled_state_defaults_name!(:default)
+      klass.sparse_state_defaults_name!(:default)
+      klass.walk_state_defaults_name!(:default)
+    end
   end
 
   Lutaml::Model::Serialize::ClassMethods.prepend(LutamlRactorDefaultsCompat)

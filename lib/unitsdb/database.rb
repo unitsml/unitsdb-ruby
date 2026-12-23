@@ -260,9 +260,9 @@ module Unitsdb
       # Database instance scoped to `context`. The default context is
       # auto-created via `Config.ensure_default_context!`; custom
       # contexts must be created by the caller first.
-      def from_db(dir_path, context: Unitsdb::Config.context_id)
+      def from_db(dir_path, context: Unitsdb::Config.context_id, raw: nil)
         context_id = context.to_sym
-        combined_hash = Loader.load(dir_path)
+        combined_hash = raw || Loader.load(dir_path)
         return from_hash(combined_hash) unless Unitsdb::Config.main_ractor?
 
         Unitsdb::Config.ensure_default_context! if context_id == Unitsdb::Config.context_id

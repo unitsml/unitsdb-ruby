@@ -60,6 +60,7 @@ module Unitsdb
   autoload :Config, "unitsdb/config"
   autoload :Context, "unitsdb/context"
   autoload :Errors, "unitsdb/errors"
+  autoload :Global, "unitsdb/global"
   autoload :Utils, "unitsdb/utils"
   autoload :Database, "unitsdb/database"
 
@@ -197,7 +198,8 @@ module Unitsdb
       else
         klass = Config.registered_models[:database] || Unitsdb::Database
       end
-      Context.current.databases[context_id] ||= klass.from_db(data_dir, context: context_id)
+      Context.current.databases[context_id] ||=
+        klass.from_db(data_dir, context: context_id, raw: Global.raw_database(data_dir))
     end
 
     # Drop the memoized Database instances so the next `database` call

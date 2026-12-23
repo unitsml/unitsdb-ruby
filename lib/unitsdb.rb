@@ -122,6 +122,11 @@ module Unitsdb
   autoload :Cli, "unitsdb/cli"
   autoload :Commands, "unitsdb/commands"
 
+  # Define the Context and Global classes before worker Ractors start: a
+  # worker Ractor cannot define a class inside a module the main Ractor made.
+  Context.name
+  Global.name
+
   # Constants eagerly loaded so Lutaml::Model type registrations are
   # complete before Config.build_registry iterates them. Listed
   # explicitly so unreferenced models (Scale, Qudt*, Ucum*) still

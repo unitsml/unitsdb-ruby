@@ -3,13 +3,12 @@
 module Unitsdb
   class Config
     CONTEXT_ID = :unitsdb_v2
-    STATE_SLOT = :__unitsdb_config_state__
 
     class << self
       # The currently-active default context id. Config-populated
       # contexts are created on demand under this id.
       def context_id
-        state[:context_id] ||= CONTEXT_ID
+        Context.current.context_id ||= CONTEXT_ID
       end
 
       # Ractors cannot use Lutaml::Model::GlobalContext's singleton state;
@@ -32,7 +31,7 @@ module Unitsdb
       end
 
       def registered_models
-        state[:registered_models] ||= {}
+        Context.current.registered_models
       end
 
       # Bulk-register models from a hash. Reads back through
@@ -81,7 +80,7 @@ module Unitsdb
       end
 
       def explicit_registers
-        state[:explicit_registers] ||= {}
+        Context.current.explicit_registers
       end
 
       # ---------------------------------------------------------------
@@ -166,17 +165,19 @@ module Unitsdb
       # ---------------------------------------------------------------
 
       def capture_state
+        context = Context.current
         {
-          registered_models: registered_models.dup,
-          explicit_registers: explicit_registers.dup,
-          context_id: state[:context_id],
+          registered_models: context.registered_models.dup,
+          explicit_registers: context.explicit_registers.dup,
+          context_id: context.context_id,
         }
       end
 
       def restore_state(snapshot)
-        state[:registered_models] = snapshot[:registered_models]
-        state[:explicit_registers] = snapshot[:explicit_registers]
-        state[:context_id] = snapshot[:context_id]
+        context = Context.current
+        context.registered_models = snapshot[:registered_models]
+        context.explicit_registers = snapshot[:explicit_registers]
+        context.context_id = snapshot[:context_id]
       end
 
       # Run a block against a fresh Lutaml global context, then
@@ -188,12 +189,6 @@ module Unitsdb
       ensure
         restore_state(snapshot) if snapshot
         Lutaml::Model::GlobalContext.reset!
-      end
-
-      private
-
-      def state
-        RactorCompat.local(STATE_SLOT)
       end
     end
   end

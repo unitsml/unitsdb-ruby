@@ -3,6 +3,17 @@
 require "lutaml/model"
 
 module Unitsdb
+  # Shared Ractor helpers. The main-Ractor check is used to keep LutaML's
+  # compiled default methods read-only in worker Ractors.
+  module RactorCompat
+    module_function
+
+    # True in the main Ractor (or when Ractor is unavailable).
+    def main_ractor?
+      !defined?(Ractor) || Ractor.current == Ractor.main
+    end
+  end
+
   # Ruby 4.1 forbids class_eval on classes created by the main Ractor.
   # Lutaml's per-Ractor default-method caches miss the method the main
   # Ractor already compiled and recompile it; reuse the existing method
@@ -30,7 +41,7 @@ module Unitsdb
     end
 
     def self.prewarm(klass)
-      return unless defined?(Ractor) && Ractor.current == Ractor.main
+      return unless RactorCompat.main_ractor?
       return unless klass.is_a?(Class) &&
         klass <= ::Lutaml::Model::Serializable
 
@@ -47,7 +58,9 @@ module Unitsdb
   # leave unreferenced models (Scale, Qudt*, Ucum*) unregistered.
 
   autoload :Config, "unitsdb/config"
+  autoload :Context, "unitsdb/context"
   autoload :Errors, "unitsdb/errors"
+  autoload :Global, "unitsdb/global"
   autoload :Utils, "unitsdb/utils"
   autoload :Database, "unitsdb/database"
 
@@ -109,6 +122,11 @@ module Unitsdb
   autoload :Cli, "unitsdb/cli"
   autoload :Commands, "unitsdb/commands"
 
+  # Define the Context and Global classes before worker Ractors start: a
+  # worker Ractor cannot define a class inside a module the main Ractor made.
+  Context.name
+  Global.name
+
   # Constants eagerly loaded so Lutaml::Model type registrations are
   # complete before Config.build_registry iterates them. Listed
   # explicitly so unreferenced models (Scale, Qudt*, Ucum*) still
@@ -127,10 +145,12 @@ module Unitsdb
     ScaleReference
     ExternalReference
     RootUnitReference
+    CanonicalConversion
     SiDerivedBase
     DimensionDetails
     Dimension
     Prefix
+    Currency
     UnitSystem
     Quantity
     Scale
@@ -158,23 +178,20 @@ module Unitsdb
     UcumFile
   ].freeze
 
-  # Per-Ractor/per-thread memo storage. Class instance variables cannot be
-  # written from a non-main Ractor, while Thread.current[] is isolated per
-  # Ractor and per thread.
-  CACHE_SLOT = :__unitsdb_module_cache__
-
+  # Mutable per-thread/per-Ractor state lives in Unitsdb::Context. This
+  # module keeps only the global, read-only API surface.
   class << self
     # Returns the path to the bundled data directory containing YAML files.
     # UNITSDB_DATA_DIR points at another checkout instead — a data pull
     # request's CI sweeps its own YAML through the released model.
     def data_dir
-      cache[:data_dir] ||= ENV["UNITSDB_DATA_DIR"] || File.join(gem_dir, "data")
+      Context.current.data_dir
     end
 
     # Forgets the resolved data directory so the next read follows
     # UNITSDB_DATA_DIR again (a switched checkout; specs).
     def reset_data_dir!
-      Thread.current[CACHE_SLOT]&.delete(:data_dir)
+      Context.current.reset_data_dir!
     end
 
     # Returns a pre-loaded Database instance from the bundled data
@@ -186,13 +203,14 @@ module Unitsdb
       else
         klass = Config.registered_models[:database] || Unitsdb::Database
       end
-      databases[context_id] ||= klass.from_db(data_dir, context: context_id)
+      Context.current.databases[context_id] ||=
+        klass.from_db(data_dir, context: context_id, raw: Global.raw_database(data_dir))
     end
 
     # Drop the memoized Database instances so the next `database` call
     # reloads from disk. Specs use this between examples.
     def reset_database_cache!
-      Thread.current[CACHE_SLOT]&.delete(:databases)
+      Context.current.reset_database_cache!
     end
 
     # Force every autoloaded model to load AND register itself with
@@ -212,10 +230,6 @@ module Unitsdb
 
     private
 
-    def cache
-      Thread.current[CACHE_SLOT] ||= {}
-    end
-
     def model_id_for(klass)
       klass.name.split("::").last
         .gsub(/([A-Z]+)([A-Z][a-z])/, '\1_\2')
@@ -223,13 +237,9 @@ module Unitsdb
         .downcase
         .to_sym
     end
-
-    def databases
-      cache[:databases] ||= {}
-    end
-
-    def gem_dir
-      cache[:gem_dir] ||= File.dirname(__dir__)
-    end
   end
 end
+
+# Load the Context class in the main Ractor at require time; each thread
+# and Ractor still creates its own instance through Context.current.
+Unitsdb::Context

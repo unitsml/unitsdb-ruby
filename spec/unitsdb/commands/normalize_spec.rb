@@ -192,5 +192,32 @@ RSpec.describe Unitsdb::Commands::Normalize do
         FileUtils.remove_entry(test_dir)
       end
     end
+
+    it "normalizes optional collections (scales and currencies) with --all" do
+      Dir.mktmpdir do |test_dir|
+        shorts = %w[b_item a_item]
+        Unitsdb::Utils::DEFAULT_YAML_FILES.each do |file|
+          collection = File.basename(file, ".yaml")
+          items = shorts.map do |short|
+            { "short" => short, "identifiers" => [{ "id" => short[0], "type" => "test" }] }
+          end
+          File.write(File.join(test_dir, file),
+                     { "schema_version" => "2.0.0", collection => items }.to_yaml)
+        end
+
+        expect(Unitsdb::Utils::DEFAULT_YAML_FILES).to include("scales.yaml", "currencies.yaml")
+        expect(Unitsdb::Utils::DEFAULT_YAML_FILES)
+          .to match_array(Unitsdb::Database::Loader::DATABASE_FILES.values)
+        command = described_class.new({ all: true, database: test_dir, sort: "short" })
+        output = capture_output { command.run }[:output]
+        %w[scales.yaml currencies.yaml].each do |file|
+          path = File.join(test_dir, file)
+          collection = File.basename(file, ".yaml")
+          expect(output).to include("Normalized #{path}")
+          result = YAML.load_file(path)
+          expect(result[collection].map { |item| item["short"] }).to eq(%w[a_item b_item])
+        end
+      end
+    end
   end
 end

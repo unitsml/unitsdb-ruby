@@ -1,0 +1,44 @@
+name: post-publish-audit
+
+# After a GitHub release is published, verify the artifact on RubyGems
+# actually installs and loads its bundled data.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
+        with:
+          ruby-version: "ruby"
+
+      - name: Install the published gem
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -eu
+          version="${RELEASE_TAG#v}"
+          echo "Installing unitsdb ${version} from RubyGems"
+          gem install unitsdb -v "$version" --no-document
+
+      - name: Smoke check the published gem
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -eu
+          ruby -e '
+            require "unitsdb"
+            require "unitsdb/version"
+            wanted = ENV.fetch("RELEASE_TAG").delete_prefix("v")
+            abort "version mismatch: #{Unitsdb::VERSION} != #{wanted}" unless Unitsdb::VERSION == wanted
+            db = Unitsdb.database
+            abort "no units loaded" if db.units.empty?
+            abort "no currencies loaded" if db.currencies.empty?
+            puts "unitsdb #{Unitsdb::VERSION} OK: #{db.units.length} units, " \
+                 "#{db.currencies.length} currencies, #{db.scales.length} scales"
+          '

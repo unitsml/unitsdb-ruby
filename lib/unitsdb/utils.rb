@@ -2,10 +2,9 @@
 
 module Unitsdb
   module Utils
-    DEFAULT_YAML_FILES = %w[dimensions prefixes quantities unit_systems
-                            units].map do |f|
-      "#{f}.yaml"
-    end
+    # Derived from the Loader's collection map (required + optional) so
+    # the CLI and the database loader cannot drift apart.
+    DEFAULT_YAML_FILES = Database::Loader::DATABASE_FILES.values.freeze
 
     def self.levenshtein_distance(s, t)
       m = s.length

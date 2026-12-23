@@ -3,6 +3,23 @@
 require "lutaml/model"
 
 module Unitsdb
+  # Shared Ractor helpers. `Thread.current[]` storage is fiber-local and
+  # isolated per Ractor, so per-thread caches stay private to a Ractor
+  # without sharing mutable state between worker Ractors.
+  module RactorCompat
+    module_function
+
+    # True in the main Ractor (or when Ractor is unavailable).
+    def main_ractor?
+      !defined?(Ractor) || Ractor.current == Ractor.main
+    end
+
+    # Per-thread and per-Ractor local hash slot.
+    def local(slot)
+      Thread.current[slot] ||= {}
+    end
+  end
+
   # Ruby 4.1 forbids class_eval on classes created by the main Ractor.
   # Lutaml's per-Ractor default-method caches miss the method the main
   # Ractor already compiled and recompile it; reuse the existing method
@@ -30,7 +47,7 @@ module Unitsdb
     end
 
     def self.prewarm(klass)
-      return unless defined?(Ractor) && Ractor.current == Ractor.main
+      return unless RactorCompat.main_ractor?
       return unless klass.is_a?(Class) &&
         klass <= ::Lutaml::Model::Serializable
 
@@ -127,10 +144,12 @@ module Unitsdb
     ScaleReference
     ExternalReference
     RootUnitReference
+    CanonicalConversion
     SiDerivedBase
     DimensionDetails
     Dimension
     Prefix
+    Currency
     UnitSystem
     Quantity
     Scale
@@ -213,7 +232,7 @@ module Unitsdb
     private
 
     def cache
-      Thread.current[CACHE_SLOT] ||= {}
+      RactorCompat.local(CACHE_SLOT)
     end
 
     def model_id_for(klass)

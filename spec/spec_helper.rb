@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+require "simplecov"
+SimpleCov.start do
+  skip "/spec/"
+end
+
 require_relative "../lib/unitsdb"
 require "stringio"
 

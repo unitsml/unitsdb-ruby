@@ -16,7 +16,7 @@ module Unitsdb
       # the main Ractor keeps the context-backed path and workers use the
       # direct class-literal model path.
       def main_ractor?
-        !defined?(Ractor) || Ractor.current == Ractor.main
+        RactorCompat.main_ractor?
       end
 
       # ---------------------------------------------------------------
@@ -193,7 +193,7 @@ module Unitsdb
       private
 
       def state
-        Thread.current[STATE_SLOT] ||= {}
+        RactorCompat.local(STATE_SLOT)
       end
     end
   end

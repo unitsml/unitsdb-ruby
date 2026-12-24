@@ -1103,12 +1103,17 @@ without any additional setup.
 
 UnitsDB can be used from worker Ractors. Global read-only content — frozen
 paths, Lutaml model classes and the raw parsed dataset published by
-`Unitsdb::Global.raw_database` (loaded once in the main Ractor and made
-shareable with `Ractor.make_shareable`) — is shared across Ractors. Mutable
-per-run state lives in `Unitsdb::Context.current`, one Context per thread (and
-therefore per Ractor), shared by every Fiber of that thread and never passed
-across a Ractor boundary: the model registry, explicit registers, context id,
-memoized Database instances, data directory and gem directory.
+`Unitsdb::Global.raw_database` — is shared across Ractors. The main Ractor
+loads the dataset, makes it shareable with `Ractor.make_shareable`, and
+publishes it as one frozen `[path, raw]` pair in a single `const_set` that is
+never removed, so concurrent readers see either nil or the complete published
+pair. The shared dataset exists only after main warmup: a worker Ractor
+spawned before the first main call reads nil and falls back to its local
+load. Mutable per-run state lives in `Unitsdb::Context.current`, one Context
+per thread (and therefore per Ractor), shared by every Fiber of that thread
+and never passed across a Ractor boundary: the model registry, explicit
+registers, context id, memoized Database instances, data directory and gem
+directory.
 
 Worker Ractors read the shared raw dataset and build their own typed
 `Database` inside their Context; the model classes themselves are never

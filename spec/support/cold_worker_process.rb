@@ -103,9 +103,16 @@ module ColdWorkerProcess
 
   module_function
 
-  # The probe report, launching the fresh process once.
+  # The probe report, launching the fresh process once. A failure is
+  # remembered too: the probe's timeout is minutes long, and the examples
+  # after the first must not each repay it.
   def report(timeout: DEFAULT_TIMEOUT)
+    raise @failure if @failure
+
     @report ||= launch(timeout: timeout)
+  rescue StandardError => e
+    @failure = e
+    raise
   end
 
   def launch(timeout:)

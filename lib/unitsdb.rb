@@ -197,12 +197,12 @@ module Unitsdb
     # Returns a pre-loaded Database instance from the bundled data
     def database(context: Config.context_id)
       context_id = context.to_sym
-      if Config.main_ractor?
-        Config.ensure_default_context! if context_id == Config.context_id
-        klass = Config.resolve_type(:database, context: context_id)
-      else
-        klass = Config.registered_models[:database] || Unitsdb::Database
-      end
+      klass = if Config.main_ractor?
+                Config.ensure_default_context! if context_id == Config.context_id
+                Config.resolve_type(:database, context: context_id)
+              else
+                worker_database_class(context_id)
+              end
       Context.current.databases[context_id] ||=
         klass.from_db(data_dir, context: context_id, raw: Global.raw_database(data_dir))
     end
@@ -229,6 +229,19 @@ module Unitsdb
     end
 
     private
+
+    # The Database model class a worker Ractor materializes for
+    # `context_id`. Model classes are global read-only content, so the
+    # context configuration the main Ractor published is honored wherever
+    # the worker can read it; otherwise — a cold start, or a Ruby whose
+    # workers cannot read published context configuration — the worker
+    # falls back to its own registry entry and then to the declared model.
+    # A context the worker cannot see is refused later, in
+    # `Database.from_db`.
+    def worker_database_class(context_id)
+      Config.worker_resolved_type(:database, context_id) ||
+        Config.registered_models[:database] || Database
+    end
 
     def model_id_for(klass)
       klass.name.split("::").last

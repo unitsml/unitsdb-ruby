@@ -260,10 +260,25 @@ module Unitsdb
       # Database instance scoped to `context`. The default context is
       # auto-created via `Config.ensure_default_context!`; custom
       # contexts must be created by the caller first.
+      #
+      # A worker Ractor materializes this class's declared models, and
+      # honors `context` only as far as it can reproduce it (see
+      # `Config.worker_honors_context?`): a context that declares model
+      # type substitutions cannot be materialized outside the main Ractor,
+      # and a context the worker cannot see may be configured in the main
+      # Ractor with other models. Both raise `Errors::WorkerContextError`
+      # rather than caching a Database under a custom key while silently
+      # materializing the declared models. `Unitsdb.database` additionally
+      # honors the context's `:database` model class, which is global
+      # read-only content.
       def from_db(dir_path, context: Unitsdb::Config.context_id, raw: nil)
         context_id = context.to_sym
         combined_hash = raw || Loader.load(dir_path)
-        return from_hash(combined_hash) unless Unitsdb::Config.main_ractor?
+        unless Unitsdb::Config.main_ractor?
+          Unitsdb::Config.verify_worker_context!(context_id)
+
+          return from_hash(combined_hash)
+        end
 
         Unitsdb::Config.ensure_default_context! if context_id == Unitsdb::Config.context_id
 

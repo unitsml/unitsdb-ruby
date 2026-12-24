@@ -10,6 +10,10 @@ module Unitsdb
     class VersionMismatchError < DatabaseError; end
     class UnsupportedVersionError < DatabaseError; end
 
+    # Raised when a worker Ractor asks `Unitsdb::Database.from_db` for a
+    # context it cannot honor (see `Unitsdb::Config.worker_honors_context?`)
+    class WorkerContextError < StandardError; end
+
     # CLI-specific errors
     class CLIRuntimeError < StandardError; end
     class InvalidParameterError < CLIRuntimeError; end

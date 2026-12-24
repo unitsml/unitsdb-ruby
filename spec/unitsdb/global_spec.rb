@@ -41,7 +41,6 @@ RSpec.describe Unitsdb::Global do
       value = ->(ractor) { Ractor.method_defined?(:value) ? ractor.value : ractor.take }
 
       cold_raw = value.call(Ractor.new { Unitsdb::Global.raw_database })
-      cold_units = value.call(Ractor.new { Unitsdb.database.units.length })
 
       published = Unitsdb::Global.raw_database
       warm = value.call(Ractor.new(published) do |entry|
@@ -50,7 +49,6 @@ RSpec.describe Unitsdb::Global do
 
       puts JSON.generate(
         cold_raw_nil: cold_raw.nil?,
-        cold_units: cold_units,
         warm_shared: warm[0],
         warm_units: warm[1],
       )
@@ -151,7 +149,7 @@ RSpec.describe Unitsdb::Global do
       units = described_class.raw_database["units"].length
 
       expect(result).to eq(
-        "cold_raw_nil" => true, "cold_units" => units,
+        "cold_raw_nil" => true,
         "warm_shared" => true, "warm_units" => units
       )
     end

@@ -1119,6 +1119,41 @@ Worker Ractors read the shared raw dataset and build their own typed
 `Database` inside their Context; the model classes themselves are never
 shared mutably.
 
+A worker Ractor that starts before the main Ractor loaded anything — a *cold
+worker* — reads no shared dataset and loads the YAML itself, and builds the
+same database and query results the main Ractor does. A cold worker has to
+resolve its own autoloads, which Ruby refuses from a non-main Ractor before
+3.4, so on older rubies warm the main Ractor first (`Unitsdb.database`) and
+then spawn workers.
+
+=== Contexts in worker Ractors
+
+`Unitsdb::Database.from_db(context:)` — and therefore
+`Unitsdb.database(context:)` — honors a context in a worker Ractor only as far
+as the worker can reproduce it (`Unitsdb::Config.worker_honors_context?`):
+
+* A context that declares no model type substitution is honored. Model
+  classes are global read-only content, so the worker resolves the context's
+  `:database` model class from the published context configuration and
+  materializes the declared models with it, exactly as the main Ractor does.
+* A context that declares model type substitutions raises
+  `Unitsdb::Errors::WorkerContextError`. LutaML applies register type
+  substitutions in the main Ractor only, and whether a context's
+  substitutions are in effect is explicit-register state living in the main
+  Ractor's Context, which a worker never sees — so a worker cannot even tell
+  how far honoring would have to go. It refuses rather than caching a
+  `Database` under that context's key while silently materializing the
+  declared models.
+* An explicit context the worker cannot see raises the same error: the main
+  Ractor may have configured it after this worker started, and before Ruby
+  3.4 a worker cannot read published context configuration at all. Only the
+  worker's own default context materializes unseen, which is the cold start
+  described above.
+
+A worker that needs a database built from substituted models gets it from the
+main Ractor: load the database there and hand the worker the shareable
+result.
+
 == License
 
 Copyright Ribose. BSD 2-clause license.

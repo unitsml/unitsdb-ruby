@@ -100,6 +100,67 @@ RSpec.describe Unitsdb::Config do
     end
   end
 
+  describe "worker context policy" do
+    it "honors a context that declares no substitution" do
+      described_class.populate_context(
+        id: :worker_plain_context, fallback_to: [described_class.context_id],
+      )
+
+      expect(described_class.worker_honors_context?(:worker_plain_context)).to be(true)
+      expect { described_class.verify_worker_context!(:worker_plain_context) }
+        .not_to raise_error
+    end
+
+    it "honors the default context before the main Ractor publishes it" do
+      # A cold worker's own default context: nothing is published yet, and
+      # the worker still has to be able to load.
+      expect(described_class.worker_honors_context?(described_class.context_id))
+        .to be(true)
+    end
+
+    it "refuses a context that declares model type substitutions" do
+      stub_const("PolicySubstitutedUnit", Class.new(Unitsdb::Unit))
+      described_class.register_model(Unitsdb::Unit, id: :unit)
+      described_class.register_model(PolicySubstitutedUnit, id: :policy_substituted_unit)
+      described_class.populate_context(
+        id: :policy_substituting,
+        fallback_to: [described_class.context_id],
+        substitutions: [{ from_type: :unit, to_type: :policy_substituted_unit }],
+      )
+
+      expect(described_class.worker_honors_context?(:policy_substituting)).to be(false)
+      expect { described_class.verify_worker_context!(:policy_substituting) }
+        .to raise_error(
+          Unitsdb::Errors::WorkerContextError,
+          /declares model type substitutions \(Unitsdb::Unit => PolicySubstitutedUnit\)/,
+        )
+    end
+
+    it "refuses an explicit context the main Ractor has not published" do
+      expect { described_class.verify_worker_context!(:policy_unpublished) }
+        .to raise_error(
+          Unitsdb::Errors::WorkerContextError,
+          /has not published it/,
+        )
+    end
+
+    it "refuses the default context once it declares substitutions" do
+      # Substituting the default context makes even `Unitsdb.database` in a
+      # worker unhonorable: the main Ractor would build other models.
+      stub_const("DefaultSubstitutedUnit", Class.new(Unitsdb::Unit))
+      described_class.register_model(Unitsdb::Unit, id: :unit)
+      described_class.register_model(DefaultSubstitutedUnit, id: :default_substituted_unit)
+      described_class.populate_context(
+        id: described_class.context_id,
+        fallback_to: [:default],
+        substitutions: [{ from_type: :unit, to_type: :default_substituted_unit }],
+      )
+
+      expect(described_class.worker_honors_context?(described_class.context_id))
+        .to be(false)
+    end
+  end
+
   describe ".database integration" do
     it "does not auto-create third-party contexts" do
       expect(described_class).not_to receive(:context).with(:unitsml_ruby)

@@ -126,6 +126,74 @@ module Unitsdb
       end
 
       # ---------------------------------------------------------------
+      # Worker-Ractor context policy
+      # ---------------------------------------------------------------
+
+      # The context `context_id` as a worker Ractor can see it, or nil.
+      #
+      # LutaML publishes the main Ractor's contexts as one shareable
+      # snapshot, which is the only context configuration a worker can read:
+      # the model registry and the explicit registers live in the main
+      # Ractor's Context and are never shared. Before Ruby 3.4 a worker
+      # cannot read the class instance variable that snapshot is published
+      # under, and cannot require either, so on those rubies a worker sees
+      # no context at all.
+      def published_context(context_id)
+        find_context(context_id)
+      rescue Ractor::IsolationError, Ractor::UnsafeError
+        nil
+      end
+
+      # Whether a worker Ractor can honor `context_id`, i.e. materialize it
+      # with the same models the main Ractor builds.
+      #
+      # A context the worker cannot see may have been configured in the main
+      # Ractor after this worker started, so an explicit context id is
+      # refused rather than guessed at; only the worker's own default context
+      # materializes unseen, which is the cold start of a process whose main
+      # Ractor loaded nothing. A context that declares model type
+      # substitutions is refused too: LutaML applies register type
+      # substitutions in the main Ractor only (`Attribute#type` returns the
+      # declared class in a worker), and whether a context's substitutions
+      # are in effect is explicit-register state the worker cannot see.
+      def worker_honors_context?(context_id)
+        worker_context_refusal(context_id).nil?
+      end
+
+      # Raise `Errors::WorkerContextError` unless a worker Ractor can
+      # honor `context_id` (see `worker_honors_context?`).
+      def verify_worker_context!(context_id)
+        refusal = worker_context_refusal(context_id)
+        raise Errors::WorkerContextError, refusal if refusal
+      end
+
+      # The reason a worker Ractor cannot honor `context_id`, or nil when
+      # it can.
+      def worker_context_refusal(context_id)
+        context = published_context(context_id)
+        if context.nil?
+          return if context_id == self.context_id
+
+          return unreachable_context_refusal(context_id)
+        end
+
+        return if context.substitutions.empty?
+
+        substituting_context_refusal(context_id, context.substitutions)
+      end
+
+      # The class `context_id` resolves `type_name` to, as a worker Ractor
+      # can see it; nil when the worker cannot reach that published context
+      # (see `published_context`) or the name does not resolve there.
+      def worker_resolved_type(type_name, context_id)
+        return unless published_context(context_id)
+
+        resolve_type(type_name, context: context_id)
+      rescue Lutaml::Model::UnknownTypeError
+        nil
+      end
+
+      # ---------------------------------------------------------------
       # Substitution resolution
       # ---------------------------------------------------------------
 
@@ -189,6 +257,33 @@ module Unitsdb
       ensure
         restore_state(snapshot) if snapshot
         Lutaml::Model::GlobalContext.reset!
+      end
+
+      private
+
+      # The main Ractor may have configured this context after this worker
+      # started, and before Ruby 3.4 a worker cannot read published context
+      # configuration at all — either way its models are unknown here.
+      def unreachable_context_refusal(context_id)
+        "a worker Ractor cannot honor context #{context_id.inspect}: the main " \
+          "Ractor has not published it where this worker can read it. A worker " \
+          "owns its Context and never sees the main Ractor's model registry or " \
+          "explicit registers, so the context may be configured there with " \
+          "different models. Use the default context, or load the database in " \
+          "the main Ractor and hand the worker the shareable result."
+      end
+
+      # LutaML applies register type substitutions in the main Ractor only,
+      # and whether these are in effect is explicit-register state the
+      # worker cannot see.
+      def substituting_context_refusal(context_id, substitutions)
+        pairs = substitutions.map { |sub| "#{sub.from_type} => #{sub.to_type}" }.join(", ")
+        "a worker Ractor cannot honor context #{context_id.inspect}: it " \
+          "declares model type substitutions (#{pairs}), which LutaML applies " \
+          "in the main Ractor only, so the worker would materialize the " \
+          "declared models instead. Use the default context, or load the " \
+          "database in the main Ractor and hand the worker the shareable " \
+          "result."
       end
     end
   end

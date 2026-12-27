@@ -44,8 +44,10 @@ module Unitsdb
           missing_refs = []
           unmatched_db = []
 
-          # Process each UnitsDB entity
-          db_entities.send(entity_type).each do |db_entity|
+          # Process each UnitsDB entity: a plain Array (check) or the
+          # loaded collection model (update).
+          entities = db_entities.is_a?(Array) ? db_entities : db_entities.public_send(entity_type)
+          entities.each do |db_entity|
             # Skip entities that already have UCUM references
             if has_ucum_reference?(db_entity)
               matches << { db_entity: db_entity,

@@ -604,6 +604,26 @@ If not specified, all types are updated
 `--include-potential-matches`, `-p`:: Include potential matches when updating
 references (default: false)
 
+==== Add UCUM identifiers
+
+`ucum update` writes a UCUM reference (`ucum:…:code:<CODE>`) on each matched
+unit and prefix. `_modify ucum_identifiers` derives the matching machine
+identifier — `identifiers: [{ type: ucum, id: <CODE> }]` — from every UCUM
+reference, so runtimes can compose UCUM codes from the unit and prefix
+identifiers. The YAML files are edited in place (only the identifier entry
+is inserted), and a second run adds nothing.
+
+[source,sh]
+----
+$ unitsdb _modify ucum_identifiers --database=data
+----
+
+Options:
+
+`--database`, `-d`:: Path to UnitsDB database (required)
+
+`--output-dir`, `-o`:: Directory path to write updated YAML files (defaults
+to database path)
 
 ==== Check references to QUDT
 

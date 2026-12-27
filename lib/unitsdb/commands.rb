@@ -16,6 +16,7 @@ module Unitsdb
     autoload :Search, "unitsdb/commands/search"
     autoload :Ucum, "unitsdb/commands/ucum"
     autoload :UcumCommand, "unitsdb/commands/ucum"
+    autoload :UcumIdentifiers, "unitsdb/commands/ucum_identifiers"
     autoload :Validate, "unitsdb/commands/validate"
     autoload :ValidateCommand, "unitsdb/commands/validate"
   end

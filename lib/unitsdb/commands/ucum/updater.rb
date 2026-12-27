@@ -40,8 +40,10 @@ include_potential = false)
             )
           end
 
-          # Update the YAML content
-          db_entities.send(entity_type).each do |entity|
+          # Update the YAML content (a plain Array from check, the loaded
+          # collection model from update)
+          entities = db_entities.is_a?(Array) ? db_entities : db_entities.public_send(entity_type)
+          entities.each do |entity|
             # Find entity by ID
             entity_id = if entity.identifiers
                           begin

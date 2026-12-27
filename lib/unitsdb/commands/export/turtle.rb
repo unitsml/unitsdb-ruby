@@ -5,6 +5,14 @@ module Unitsdb
     module Export
       # Serializes a QudtGraph statement list as Turtle.
       module Turtle
+        ESCAPES = {
+          "\\" => "\\\\",
+          '"' => '\\"',
+          "\n" => "\\n",
+          "\r" => "\\r",
+          "\t" => "\\t",
+        }.freeze
+
         module_function
 
         def render(statements, graph)
@@ -50,8 +58,7 @@ module Unitsdb
         end
 
         def escape(value)
-          value.to_s.gsub("\\", "\\\\\\\\").gsub('"', '\\"').gsub("\n", "\\n")
-            .gsub("\r", "\\r").gsub("\t", "\\t")
+          value.to_s.gsub(/["\\\n\r\t]/) { |match| ESCAPES.fetch(match) }
         end
       end
     end

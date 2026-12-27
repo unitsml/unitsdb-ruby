@@ -8,6 +8,8 @@ module Unitsdb
     autoload :CheckSi, "unitsdb/commands/check_si"
     autoload :CheckSiCommand, "unitsdb/commands/check_si"
     autoload :EntityPresenter, "unitsdb/commands/entity_presenter"
+    autoload :Export, "unitsdb/commands/export"
+    autoload :ExportCommand, "unitsdb/commands/export"
     autoload :Get, "unitsdb/commands/get"
     autoload :Normalize, "unitsdb/commands/normalize"
     autoload :Qudt, "unitsdb/commands/qudt"

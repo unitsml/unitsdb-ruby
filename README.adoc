@@ -756,6 +756,51 @@ database path)
 `--include-potential-matches`, `-p`:: Include potential matches when updating
 references (default: false)
 
+==== Export to QUDT
+
+`unitsdb export qudt` re-expresses the database as a QUDT graph — the
+vocabulary the RDF world already reads — without leaving UnitsDB's own
+identity: the resources live under a UnitsDB base URI, and the numbers are
+the exact decimal strings of `canonical_conversion`.
+
+* one `qudt:Unit` per unit, with `qudt:symbol` for every ASCII symbol,
+  `rdfs:label` per language, `qudt:hasQuantityKind`, the
+  `qudt:hasDimensionVector` of its quantity kinds, and
+  `qudt:conversionMultiplier` / `qudt:conversionOffset` where the unit
+  carries a `canonical_conversion`;
+* one `qudt:QuantityKind` per quantity and one `qudt:DimensionVector` per
+  dimension, with the `qudt:dimensionExponentFor*` properties;
+* `qudt:informativeReference` for every http(s) external reference (the SI
+  digital framework, QUDT, BIPM sources);
+* a `prov:Entity` recording the schema version and the data version.
+
+The output is sorted, so the same database always yields the same graph.
+
+[source,sh]
+----
+# Turtle on stdout
+$ unitsdb export qudt --database=data
+
+# JSON-LD into a file
+$ unitsdb export qudt --database=data --format=jsonld --output=unitsdb.jsonld
+----
+
+Options:
+
+`--database`, `-d`:: Path to UnitsDB database (required)
+
+`--format`, `-f`:: `turtle` (default) or `jsonld`
+
+`--output`, `-o`:: Output file (defaults to stdout)
+
+`--base-uri`, `-b`:: Base URI of the exported resources (default
+`https://unitsml.org/unitsdb/`)
+
+The spec suite diffs the Turtle export against
+`spec/fixtures/qudt-export.turtle`, so a data release that changes the
+graph fails CI until the fixture is regenerated with
+`bundle exec rake qudt_export:fixture`.
+
 ==== Release
 
 Creates release files for UnitsDB in unified formats:

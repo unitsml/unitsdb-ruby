@@ -10,6 +10,9 @@ module Unitsdb
     desc "qudt SUBCOMMAND", "QUDT-related commands"
     subcommand "qudt", Commands::QudtCommand
 
+    desc "export SUBCOMMAND", "Export the database into other vocabularies"
+    subcommand "export", Commands::ExportCommand
+
     desc "_modify SUBCOMMAND", "Commands that modify the database"
     subcommand "_modify", Commands::ModifyCommand
 

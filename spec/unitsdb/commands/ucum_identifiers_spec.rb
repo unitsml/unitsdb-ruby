@@ -31,6 +31,16 @@ RSpec.describe Unitsdb::Commands::UcumIdentifiers do
         names:
         - value: second
           lang: en
+      - identifiers:
+        - type: nist
+          id: NISTu3
+        names:
+        - value: boiler horsepower
+          lang: en
+        references:
+        - type: informative
+          authority: ucum
+          uri: ucum:unit:heat:code:[HP]
     YAML
   end
   let(:prefixes_yaml) do
@@ -62,14 +72,18 @@ RSpec.describe Unitsdb::Commands::UcumIdentifiers do
 
   it "adds the ucum identifier derived from the reference and nothing else" do
     expect { described_class.new(database: dir).run }
-      .to output(/units: 1 UCUM.*\nprefixes: 1 UCUM/).to_stdout
+      .to output(/units: 2 UCUM.*\nprefixes: 1 UCUM/).to_stdout
 
-    expect(File.read(File.join(dir, "units.yaml"))).to eq(
-      units_yaml.sub(
-        "    id: u:meter\n",
-        "    id: u:meter\n  - type: ucum\n    id: m\n",
-      ),
+    units = File.read(File.join(dir, "units.yaml"))
+    expect(units).to eq(
+      units_yaml
+        .sub("    id: u:meter\n",
+             "    id: u:meter\n  - type: ucum\n    id: m\n")
+        .sub("    id: NISTu3\n",
+             "    id: NISTu3\n  - type: ucum\n    id: \"[HP]\"\n"),
     )
+    expect(YAML.safe_load(units)["units"][2]["identifiers"].last)
+      .to eq("type" => "ucum", "id" => "[HP]")
     prefix = File.read(File.join(dir, "prefixes.yaml"))
     expect(prefix).to start_with(
       "# yaml-language-server: $schema=schemas/prefixes-schema.yaml\n---\n",

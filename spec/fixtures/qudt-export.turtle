@@ -369,7 +369,7 @@
 <https://unitsml.org/unitsdb/dimensionvector/d:magnetizability>
   qudt:dimensionExponentForElectricCurrent "2"^^xsd:integer ;
   qudt:dimensionExponentForLength "2"^^xsd:integer ;
-  qudt:dimensionExponentForMass "1"^^xsd:integer ;
+  qudt:dimensionExponentForMass "-1"^^xsd:integer ;
   qudt:dimensionExponentForTime "2"^^xsd:integer ;
   rdf:type qudt:DimensionVector ;
   rdfs:label "magnetizability"@en .
@@ -462,7 +462,7 @@
 
 <https://unitsml.org/unitsdb/dimensionvector/d:polarizability>
   qudt:dimensionExponentForElectricCurrent "2"^^xsd:integer ;
-  qudt:dimensionExponentForMass "1"^^xsd:integer ;
+  qudt:dimensionExponentForMass "-1"^^xsd:integer ;
   qudt:dimensionExponentForTime "4"^^xsd:integer ;
   rdf:type qudt:DimensionVector ;
   rdfs:label "polarizability"@en .
@@ -592,11 +592,11 @@
   rdf:type qudt:DimensionVector ;
   rdfs:label "wavenumber"@en .
 
-<https://unitsml.org/unitsdb/provenance/2.2.8>
-  <http://schema.org/schemaVersion> "2.2.0" ;
-  <http://schema.org/version> "2.2.8" ;
+<https://unitsml.org/unitsdb/provenance/2.2.9>
+  <http://schema.org/schemaVersion> "2.3.0" ;
+  <http://schema.org/version> "2.2.9" ;
   rdf:type prov:Entity ;
-  rdfs:label "UnitsDB 2.2.8 (schema 2.2.0)"@en .
+  rdfs:label "UnitsDB 2.2.9 (schema 2.3.0)"@en .
 
 <https://unitsml.org/unitsdb/quantitykind/q:ITS-90_temperature_celsius>
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:temperature> ;
@@ -1960,6 +1960,7 @@
   rdfs:label "work"@en .
 
 <https://unitsml.org/unitsdb/unit/u:0C_cm_Hg>
+  qudt:conversionMultiplier "1333.22"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:stress> ;
@@ -1969,6 +1970,7 @@
   rdfs:label "centimeter of mercury (0 degC)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:32F_in_Hg>
+  qudt:conversionMultiplier "3386.38"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:stress> ;
@@ -1980,6 +1982,7 @@
   rdfs:label "inch of mercury (32 degF)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:39F_btu>
+  qudt:conversionMultiplier "1059.67"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:amount_of_heat> ;
   qudt:symbol "Btu" ;
@@ -1987,6 +1990,7 @@
   rdfs:label "British thermal unit (39 degF)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:39F_ft_water>
+  qudt:conversionMultiplier "2988.98"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:stress> ;
@@ -1995,6 +1999,7 @@
   rdfs:label "foot of water (39.2 degF)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:39F_in_water>
+  qudt:conversionMultiplier "249.082"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:stress> ;
@@ -2003,6 +2008,7 @@
   rdfs:label "inch of water (39.2 degF)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:4C_cm_water>
+  qudt:conversionMultiplier "98.0638"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:stress> ;
@@ -2011,6 +2017,7 @@
   rdfs:label "centimeter of water (4 degC)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:59F_btu>
+  qudt:conversionMultiplier "1054.80"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:amount_of_heat> ;
   qudt:symbol "Btu" ;
@@ -2018,6 +2025,7 @@
   rdfs:label "British thermal unit (59 degF)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:60F_btu>
+  qudt:conversionMultiplier "1054.68"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:amount_of_heat> ;
   qudt:symbol "Btu" ;
@@ -2025,6 +2033,7 @@
   rdfs:label "British thermal unit (60 degF)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:60F_in_Hg>
+  qudt:conversionMultiplier "3376.85"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:stress> ;
@@ -2036,6 +2045,7 @@
   rdfs:label "inch of mercury (60 degF)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:60F_in_water>
+  qudt:conversionMultiplier "248.84"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:stress> ;
@@ -2044,6 +2054,7 @@
   rdfs:label "inch of water (60 degF)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:abampere>
+  qudt:conversionMultiplier "10"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_current> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_current> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/A_Ab> ;
@@ -2053,6 +2064,7 @@
   rdfs:label "abampere"@en .
 
 <https://unitsml.org/unitsdb/unit/u:abcoulomb>
+  qudt:conversionMultiplier "10"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_charge> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:amount_of_electricity> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_charge> ;
@@ -2062,6 +2074,7 @@
   rdfs:label "abcoulomb"@en .
 
 <https://unitsml.org/unitsdb/unit/u:abfarad>
+  qudt:conversionMultiplier "1000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:capacitance> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:capacitance> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/FARAD_Ab> ;
@@ -2071,6 +2084,7 @@
   rdfs:label "abfarad"@en .
 
 <https://unitsml.org/unitsdb/unit/u:abhenry>
+  qudt:conversionMultiplier "0.000000001"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:inductance> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:inductance> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/H_Ab> ;
@@ -2080,6 +2094,7 @@
   rdfs:label "abhenry"@en .
 
 <https://unitsml.org/unitsdb/unit/u:abmho>
+  qudt:conversionMultiplier "1000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_conductance> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_conductance> ;
   qudt:symbol "abS" ;
@@ -2087,6 +2102,7 @@
   rdfs:label "abmho"@en .
 
 <https://unitsml.org/unitsdb/unit/u:abohm>
+  qudt:conversionMultiplier "0.000000001"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_resistance> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_resistance> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/OHM_Ab> ;
@@ -2096,6 +2112,7 @@
   rdfs:label "abohm"@en .
 
 <https://unitsml.org/unitsdb/unit/u:abvolt>
+  qudt:conversionMultiplier "0.00000001"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_potential_difference> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_potential_difference> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electromotive_force> ;
@@ -2107,6 +2124,7 @@
   rdfs:label "abvolt"@en .
 
 <https://unitsml.org/unitsdb/unit/u:abwatt>
+  qudt:conversionMultiplier "0.0000001"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:power> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:power> ;
   qudt:symbol "aW (Cardelli)" ;
@@ -2171,6 +2189,7 @@
   rdfs:label "ampere per square meter"@en .
 
 <https://unitsml.org/unitsdb/unit/u:angstrom>
+  qudt:conversionMultiplier "0.0000000001"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:distance> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
@@ -2180,6 +2199,7 @@
   rdfs:label "ångström"@en .
 
 <https://unitsml.org/unitsdb/unit/u:apothecaries_dram>
+  qudt:conversionMultiplier "0.0038879346"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:symbol "dr" ;
@@ -2189,6 +2209,7 @@
   rdfs:label "dram (apothecary)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:arc_degree>
+  qudt:conversionMultiplier "0.017453292519943295769236907685"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:plane_angle> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:plane_angle> ;
   qudt:informativeReference <http://si-digital-framework.org/SI/units/degree> ;
@@ -2198,6 +2219,7 @@
   rdfs:label "degré"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:arc_minute>
+  qudt:conversionMultiplier "0.00029088820866572159615394846141"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:plane_angle> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:plane_angle> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/ARCMIN> ;
@@ -2210,6 +2232,7 @@
   rdfs:label "minute (minute of arc)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:arc_second>
+  qudt:conversionMultiplier "0.0000048481368110953599358991410236"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:plane_angle> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:plane_angle> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/ARCSEC> ;
@@ -2223,6 +2246,7 @@
   rdfs:label "second (second of arc)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:are>
+  qudt:conversionMultiplier "100"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:area> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:area> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/ARE> ;
@@ -2231,6 +2255,7 @@
   rdfs:label "are"@en .
 
 <https://unitsml.org/unitsdb/unit/u:astronomical_unit>
+  qudt:conversionMultiplier "149597870700"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/AU> ;
@@ -2241,6 +2266,7 @@
   rdfs:label "unité astronomique"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:atomic_unit_of_1st_hyperpolarizability>
+  qudt:conversionMultiplier "2066532000643570332157353315743694474717339986214833237703/64451002478070283840248244934082031250000000000000000000000000000000000000000000000000000000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:hyperpolarizability_1st> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:first_hyperpolarizability> ;
   qudt:symbol "e^3a_0^3*(E_h^3)" ;
@@ -2248,6 +2274,7 @@
   rdfs:label "atomic unit of 1st hyperpolarizability"@en .
 
 <https://unitsml.org/unitsdb/unit/u:atomic_unit_of_2nd_hyperpolarizability>
+  qudt:conversionMultiplier "18250821945902208340462668300686971999480725869471970545299421694111947523603/292697831140337128469554721671294567899036407470703125000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:hyperpolarizability_2nd> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:second_hyperpolarizability> ;
   qudt:symbol "e^4a_0^4*(E_h^3)" ;
@@ -2274,6 +2301,7 @@
   rdfs:label "atomic unit of charge"@en .
 
 <https://unitsml.org/unitsdb/unit/u:atomic_unit_of_charge_density>
+  qudt:conversionMultiplier "39115640478515625000000000000000000000000000/36177908000627955279846584916179"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_charge_density> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_charge_density> ;
   qudt:symbol "e*(a_0^3)" ;
@@ -2281,6 +2309,7 @@
   rdfs:label "atomic unit of charge density"@en .
 
 <https://unitsml.org/unitsdb/unit/u:atomic_unit_of_current>
+  qudt:conversionMultiplier "1293533541504636394241/195291077341880813400000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_current> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_current> ;
   qudt:symbol "eE_h*h-bar^-1" ;
@@ -2288,6 +2317,7 @@
   rdfs:label "atomic unit of current"@en .
 
 <https://unitsml.org/unitsdb/unit/u:atomic_unit_of_electric_dipole_moment>
+  qudt:conversionMultiplier "26494855061840475903/3125000000000000000000000000000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_dipole_moment> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_dipole_moment> ;
   qudt:symbol "e*a_0" ;
@@ -2295,6 +2325,7 @@
   rdfs:label "atomic unit of electric dipole moment"@en .
 
 <https://unitsml.org/unitsdb/unit/u:atomic_unit_of_electric_field>
+  qudt:conversionMultiplier "4541400752299062500000000000000/8831618353946825301"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_field_strength> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_field_strength> ;
   qudt:symbol "E_h*(e*a_0)" ;
@@ -2302,6 +2333,7 @@
   rdfs:label "atomic unit of electric field"@en .
 
 <https://unitsml.org/unitsdb/unit/u:atomic_unit_of_electric_field_gradient>
+  qudt:conversionMultiplier "2838375470186914062500000000000000000000000000000000/292093197820673367855478948359"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_field_gradient> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_field_gradient> ;
   qudt:symbol "E_h*(e*a_0^2)" ;
@@ -2309,6 +2341,7 @@
   rdfs:label "atomic unit of electric field gradient"@en .
 
 <https://unitsml.org/unitsdb/unit/u:atomic_unit_of_electric_polarizability>
+  qudt:conversionMultiplier "233992448249311296062067529969841221803/14191877350934570312500000000000000000000000000000000000000000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:polarizability> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:polarizability> ;
   qudt:symbol "e^2*a_0^2*(E_h)^-1" ;
@@ -2316,6 +2349,7 @@
   rdfs:label "atomic unit of electric polarizability"@en .
 
 <https://unitsml.org/unitsdb/unit/u:atomic_unit_of_electric_potential>
+  qudt:conversionMultiplier "14532482407357/534058878000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_potential_difference> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_potential> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_potential_difference> ;
@@ -2325,6 +2359,7 @@
   rdfs:label "atomic unit of electric potential"@en .
 
 <https://unitsml.org/unitsdb/unit/u:atomic_unit_of_electric_quadrupole_moment>
+  qudt:conversionMultiplier "876279593462020103566436845077/1953125000000000000000000000000000000000000000000000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_quadrupole_moment> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_quadrupole_moment> ;
   qudt:symbol "e*a_0^2" ;
@@ -2341,6 +2376,7 @@
   rdfs:label "atomic unit of energy"@en .
 
 <https://unitsml.org/unitsdb/unit/u:atomic_unit_of_force>
+  qudt:conversionMultiplier "43597447222071/529177210544000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:force> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:force> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:weight> ;
@@ -2358,6 +2394,7 @@
   rdfs:label "atomic unit of length"@en .
 
 <https://unitsml.org/unitsdb/unit/u:atomic_unit_of_magnetic_dipole_moment>
+  qudt:conversionMultiplier "1111585740202355691940084287/59930156012500000000000000000000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:magnetic_dipole_moment> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:magnetic_dipole_moment> ;
   qudt:symbol "h-bar*e*(m_e)-1" ;
@@ -2365,6 +2402,7 @@
   rdfs:label "atomic unit of magnetic dipole moment"@en .
 
 <https://unitsml.org/unitsdb/unit/u:atomic_unit_of_magnetic_flux_density>
+  qudt:conversionMultiplier "22885673126001657820312500000000000/97364399273557789285159649453"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:magnetic_flux_density> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:magnetic_flux_density> ;
   qudt:symbol "h-bar*(e*a_0^2)-1" ;
@@ -2372,6 +2410,7 @@
   rdfs:label "atomic unit of magnetic flux density"@en .
 
 <https://unitsml.org/unitsdb/unit/u:atomic_unit_of_magnetizability>
+  qudt:conversionMultiplier "1944535581019207446499176149333860569/24642333886718750000000000000000000000000000000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:magnetizability> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:magnetizability> ;
   qudt:symbol "e^2*a_0^2*m_e-1" ;
@@ -2388,6 +2427,7 @@
   rdfs:label "atomic unit of mass"@en .
 
 <https://unitsml.org/unitsdb/unit/u:atomic_unit_of_momentum>
+  qudt:conversionMultiplier "26364295441153909809/13229430263600000000000000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:momentum> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:momentum> ;
   qudt:symbol "h-bar*(a_0)-1" ;
@@ -2395,6 +2435,7 @@
   rdfs:label "atomic unit of momentum"@en .
 
 <https://unitsml.org/unitsdb/unit/u:atomic_unit_of_permittivity>
+  qudt:conversionMultiplier "213914163877964163/1922564625651232790893052000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:permittivity> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:permittivity> ;
   qudt:symbol "e^2*(a_0*E_h)-1" ;
@@ -2411,6 +2452,7 @@
   rdfs:label "atomic unit of time"@en .
 
 <https://unitsml.org/unitsdb/unit/u:atomic_unit_of_velocity>
+  qudt:conversionMultiplier "19225646256512327908930520/8788098480384636603"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:velocity> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:velocity> ;
   qudt:symbol "a_0*E_h*h-bar-1" ;
@@ -2418,6 +2460,7 @@
   rdfs:label "atomic unit of velocity"@en .
 
 <https://unitsml.org/unitsdb/unit/u:av_dram>
+  qudt:conversionMultiplier "0.0017718451953125"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:symbol "dr (avdp)" ;
@@ -2426,6 +2469,7 @@
   rdfs:label "dram (avoirdupois)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:av_ounce>
+  qudt:conversionMultiplier "0.028349523125"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/OZ> ;
@@ -2436,6 +2480,7 @@
   rdfs:label "ounce (avoirdupois)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:av_pound>
+  qudt:conversionMultiplier "0.45359237"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:symbol "lb" ;
@@ -2455,6 +2500,7 @@
   rdfs:label "bar"@en .
 
 <https://unitsml.org/unitsdb/unit/u:barn>
+  qudt:conversionMultiplier "0.0000000000000000000000000001"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:area> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:area> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/BARN> ;
@@ -2463,6 +2509,7 @@
   rdfs:label "barn"@en .
 
 <https://unitsml.org/unitsdb/unit/u:barye>
+  qudt:conversionMultiplier "0.1"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/BARYE> ;
@@ -2471,6 +2518,7 @@
   rdfs:label "barye"@en .
 
 <https://unitsml.org/unitsdb/unit/u:baud>
+  qudt:conversionMultiplier "1"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:symbol_rate> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:symbol_rate> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/BAUD> ;
@@ -2512,6 +2560,7 @@
   rdfs:label "biot"@en .
 
 <https://unitsml.org/unitsdb/unit/u:bit>
+  qudt:conversionMultiplier "1"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:storage_capacity> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:storage_capacity> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/BIT> ;
@@ -2520,6 +2569,7 @@
   rdfs:label "bit"@en .
 
 <https://unitsml.org/unitsdb/unit/u:boiler_horsepower>
+  qudt:conversionMultiplier "9809.5"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:power> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:power> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/HP_Boiler> ;
@@ -2539,6 +2589,7 @@
   rdfs:label "歩"@ja .
 
 <https://unitsml.org/unitsdb/unit/u:byte>
+  qudt:conversionMultiplier "8"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:storage_capacity> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:storage_capacity> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/BYTE> ;
@@ -2602,6 +2653,7 @@
   rdfs:label "candela per square meter"@en .
 
 <https://unitsml.org/unitsdb/unit/u:carat>
+  qudt:conversionMultiplier "0.0002"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/CARAT> ;
@@ -2648,6 +2700,7 @@
   rdfs:label "町"@ja .
 
 <https://unitsml.org/unitsdb/unit/u:circular_mil>
+  qudt:conversionMultiplier "0.0000000005067074790974977514316397512"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:area> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:area> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/MIL_Circ> ;
@@ -2656,6 +2709,7 @@
   rdfs:label "circular mil"@en .
 
 <https://unitsml.org/unitsdb/unit/u:cm_Hg>
+  qudt:conversionMultiplier "1333.224"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:stress> ;
@@ -2667,6 +2721,7 @@
   rdfs:label "conventional centimeter of mercury"@en .
 
 <https://unitsml.org/unitsdb/unit/u:cm_water>
+  qudt:conversionMultiplier "98.0665"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:stress> ;
@@ -2677,6 +2732,7 @@
   rdfs:label "conventional centimeter of water"@en .
 
 <https://unitsml.org/unitsdb/unit/u:computer_pica>
+  qudt:conversionMultiplier "127/30000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:distance> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
@@ -2686,6 +2742,7 @@
   rdfs:label "pica (computer)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:computer_point>
+  qudt:conversionMultiplier "127/360000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:distance> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
@@ -2829,6 +2886,7 @@
   rdfs:label "カップ"@ja .
 
 <https://unitsml.org/unitsdb/unit/u:curie>
+  qudt:conversionMultiplier "37000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:frequency> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:activity_referred_to_a_radionuclide> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/CI> ;
@@ -2847,6 +2905,7 @@
   rdfs:label "dalton"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:darcy>
+  qudt:conversionMultiplier "0.0000000000009869233"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:area> ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:permeability> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:hydrodynamic_permeability> ;
@@ -2869,6 +2928,7 @@
   rdfs:label "jour"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:debye>
+  qudt:conversionMultiplier "1/299792458000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_dipole_moment> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_dipole_moment> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/DEBYE> ;
@@ -2892,6 +2952,14 @@
   rdf:type qudt:Unit ;
   rdfs:label "decibel"@en .
 
+<https://unitsml.org/unitsdb/unit/u:decibel_microvolt>
+  qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:level_of_field_quantity> ;
+  qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:level_of_a_field_quantity> ;
+  qudt:symbol "dBuV" ;
+  rdf:type qudt:Unit ;
+  rdfs:label "dBμV"@en ;
+  rdfs:label "decibel-microvolt"@en .
+
 <https://unitsml.org/unitsdb/unit/u:decibel_milliwatt>
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:logarithmic_ratio> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:logarithmic_ratio_quantities> ;
@@ -2900,6 +2968,22 @@
   rdf:type qudt:Unit ;
   rdfs:label "dBm"@en ;
   rdfs:label "decibel-milliwatt"@en .
+
+<https://unitsml.org/unitsdb/unit/u:decibel_volt>
+  qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:level_of_field_quantity> ;
+  qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:level_of_a_field_quantity> ;
+  qudt:symbol "dBV" ;
+  rdf:type qudt:Unit ;
+  rdfs:label "dBV"@en ;
+  rdfs:label "decibel-volt"@en .
+
+<https://unitsml.org/unitsdb/unit/u:decibel_watt>
+  qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:logarithmic_ratio> ;
+  qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:logarithmic_ratio_quantities> ;
+  qudt:symbol "dBW" ;
+  rdf:type qudt:Unit ;
+  rdfs:label "dBW"@en ;
+  rdfs:label "decibel-watt"@en .
 
 <https://unitsml.org/unitsdb/unit/u:degree_Celsius>
   qudt:conversionMultiplier "1"^^xsd:decimal ;
@@ -2934,6 +3018,7 @@
   rdfs:label "degree Rankine"@en .
 
 <https://unitsml.org/unitsdb/unit/u:denier>
+  qudt:conversionMultiplier "1/9000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:linear_density> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass_divided_by_length> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/DENIER> ;
@@ -2982,6 +3067,7 @@
   rdfs:label "dunam"@en .
 
 <https://unitsml.org/unitsdb/unit/u:dyne>
+  qudt:conversionMultiplier "0.00001"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:force> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:force> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/DYN> ;
@@ -3018,6 +3104,7 @@
   rdfs:label "rayon terrestre"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:ec_therm>
+  qudt:conversionMultiplier "105506000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:amount_of_heat> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:energy> ;
@@ -3031,6 +3118,7 @@
   rdfs:label "therm (EC)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:electric_horsepower>
+  qudt:conversionMultiplier "746"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:power> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:power> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:radiant_flux> ;
@@ -3041,6 +3129,7 @@
   rdfs:label "horsepower, electric"@en .
 
 <https://unitsml.org/unitsdb/unit/u:electronvolt>
+  qudt:conversionMultiplier "1602176634/10000000000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:energy> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/EV> ;
@@ -3061,6 +3150,7 @@
   rdfs:label "em"@en .
 
 <https://unitsml.org/unitsdb/unit/u:erg>
+  qudt:conversionMultiplier "0.0000001"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:amount_of_heat> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:energy> ;
@@ -3083,6 +3173,7 @@
   rdfs:label "erg per second"@en .
 
 <https://unitsml.org/unitsdb/unit/u:erlang>
+  qudt:conversionMultiplier "1"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:traffic_intensity> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:traffic_intensity> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/ERLANG> ;
@@ -3192,6 +3283,7 @@
   rdfs:label "foot squared per second"@en .
 
 <https://unitsml.org/unitsdb/unit/u:footcandle>
+  qudt:conversionMultiplier "10.76391"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:illuminance> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:illuminance> ;
   qudt:symbol "ft.c" ;
@@ -3199,6 +3291,7 @@
   rdfs:label "footcandle"@en .
 
 <https://unitsml.org/unitsdb/unit/u:footlambert>
+  qudt:conversionMultiplier "3.426259"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:illuminance> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:luminance> ;
   qudt:symbol "ft.L" ;
@@ -3216,6 +3309,7 @@
   rdfs:label "quinzaine"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:ft_Hg>
+  qudt:conversionMultiplier "40636.66"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:stress> ;
@@ -3229,6 +3323,7 @@
   rdfs:label "foot of mercury, conventional"@en .
 
 <https://unitsml.org/unitsdb/unit/u:ft_water>
+  qudt:conversionMultiplier "2989.067"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:stress> ;
@@ -3260,6 +3355,7 @@
   rdfs:label "g-force"@en .
 
 <https://unitsml.org/unitsdb/unit/u:gal>
+  qudt:conversionMultiplier "0.01"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:acceleration> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:acceleration> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/GALILEO> ;
@@ -3286,6 +3382,7 @@
   rdfs:label "gamma"@en .
 
 <https://unitsml.org/unitsdb/unit/u:gauss>
+  qudt:conversionMultiplier "0.0001"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:magnetic_flux_density> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:magnetic_flux_density> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/GAUSS> ;
@@ -3295,6 +3392,7 @@
   rdfs:label "gauss"@en .
 
 <https://unitsml.org/unitsdb/unit/u:gilbert>
+  qudt:conversionMultiplier "0.79577471545947667884441881686"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_current> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:magnetomotive_force> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/GI> ;
@@ -3303,6 +3401,7 @@
   rdfs:label "gilbert"@en .
 
 <https://unitsml.org/unitsdb/unit/u:gon>
+  qudt:conversionMultiplier "0.015707963267948966192313216916"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:plane_angle> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:plane_angle> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/GON> ;
@@ -3311,6 +3410,7 @@
   rdfs:label "gon"@en .
 
 <https://unitsml.org/unitsdb/unit/u:grain>
+  qudt:conversionMultiplier "0.00006479891"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/GRAIN> ;
@@ -3373,6 +3473,7 @@
   rdfs:label "gray per second"@en .
 
 <https://unitsml.org/unitsdb/unit/u:gross_hundredweight>
+  qudt:conversionMultiplier "50.80234544"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:symbol "cwt (UK)" ;
@@ -3381,6 +3482,7 @@
   rdfs:label "hundredweight (long, 112 lb)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:hartley>
+  qudt:conversionMultiplier "2.302585092994045684017991454"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:information_content> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:information_content> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/HART> ;
@@ -3389,6 +3491,7 @@
   rdfs:label "hartley"@en .
 
 <https://unitsml.org/unitsdb/unit/u:hectare>
+  qudt:conversionMultiplier "10000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:area> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:area> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/HA> ;
@@ -3430,6 +3533,7 @@
   rdfs:label "hertz"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:horsepower>
+  qudt:conversionMultiplier "37284993579113511/50000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:power> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:power> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/HP> ;
@@ -3467,6 +3571,7 @@
   rdfs:label "tasse impériale"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:imperial_gallon>
+  qudt:conversionMultiplier "0.00454609"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/GAL_IMP> ;
@@ -3477,6 +3582,7 @@
   rdfs:label "imperial gallon"@en .
 
 <https://unitsml.org/unitsdb/unit/u:imperial_gill>
+  qudt:conversionMultiplier "0.0001420653125"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:symbol "gi" ;
@@ -3486,6 +3592,7 @@
   rdfs:label "imperial gill"@en .
 
 <https://unitsml.org/unitsdb/unit/u:imperial_ounce>
+  qudt:conversionMultiplier "0.0000284130625"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/OZ_VOL_UK> ;
@@ -3496,6 +3603,7 @@
   rdfs:label "ounce"@en .
 
 <https://unitsml.org/unitsdb/unit/u:imperial_pint>
+  qudt:conversionMultiplier "0.00056826125"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/PINT_UK> ;
@@ -3505,6 +3613,7 @@
   rdfs:label "pint (UK)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:imperial_quart>
+  qudt:conversionMultiplier "0.0011365225"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/QT_UK> ;
@@ -3514,6 +3623,7 @@
   rdfs:label "quart (UK)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:in_Hg>
+  qudt:conversionMultiplier "3386.389"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:stress> ;
@@ -3527,6 +3637,7 @@
   rdfs:label "inch of mercury, conventional"@en .
 
 <https://unitsml.org/unitsdb/unit/u:in_water>
+  qudt:conversionMultiplier "249.0889"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:stress> ;
@@ -3712,6 +3823,7 @@
   rdfs:label "katal per cubic meter"@en .
 
 <https://unitsml.org/unitsdb/unit/u:kayser>
+  qudt:conversionMultiplier "100"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:wavenumber> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:wavenumber> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/KY> ;
@@ -3967,14 +4079,16 @@
   rdfs:label "kilowatt hour"@en .
 
 <https://unitsml.org/unitsdb/unit/u:kip>
-  qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
-  qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
+  qudt:conversionMultiplier "4448.2216152605"^^xsd:decimal ;
+  qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:force> ;
+  qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:force> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/KIP_F> ;
   qudt:symbol "kip" ;
   rdf:type qudt:Unit ;
   rdfs:label "kip"@en .
 
 <https://unitsml.org/unitsdb/unit/u:knot>
+  qudt:conversionMultiplier "463/900"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:velocity> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:velocity> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/KN> ;
@@ -4004,6 +4118,7 @@
   rdfs:label "小さじ"@ja .
 
 <https://unitsml.org/unitsdb/unit/u:lambert>
+  qudt:conversionMultiplier "3183.0988618379067153776752675"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:illuminance> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:luminance> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/LA> ;
@@ -4012,6 +4127,7 @@
   rdfs:label "lambert"@en .
 
 <https://unitsml.org/unitsdb/unit/u:light_hour>
+  qudt:conversionMultiplier "1079252848800"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:symbol "l.h." ;
@@ -4019,6 +4135,7 @@
   rdfs:label "light hour"@en .
 
 <https://unitsml.org/unitsdb/unit/u:light_minute>
+  qudt:conversionMultiplier "17987547480"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:symbol "l.m." ;
@@ -4026,6 +4143,7 @@
   rdfs:label "light minute"@en .
 
 <https://unitsml.org/unitsdb/unit/u:light_second>
+  qudt:conversionMultiplier "299792458"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:symbol "l.s." ;
@@ -4033,6 +4151,7 @@
   rdfs:label "light second"@en .
 
 <https://unitsml.org/unitsdb/unit/u:light_week>
+  qudt:conversionMultiplier "181314488352000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:symbol "l.w." ;
@@ -4040,6 +4159,7 @@
   rdfs:label "light week"@en .
 
 <https://unitsml.org/unitsdb/unit/u:light_year>
+  qudt:conversionMultiplier "9460730472580800"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/LY> ;
@@ -4061,6 +4181,7 @@
   rdfs:label "litre"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:long_ton>
+  qudt:conversionMultiplier "1016.0469088"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/TON_LONG> ;
@@ -4092,6 +4213,7 @@
   rdfs:label "lux"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:maxwell>
+  qudt:conversionMultiplier "0.00000001"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:magnetic_flux> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:magnetic_flux> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/MX> ;
@@ -4100,6 +4222,7 @@
   rdfs:label "maxwell"@en .
 
 <https://unitsml.org/unitsdb/unit/u:mean_btu>
+  qudt:conversionMultiplier "1055.87"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:amount_of_heat> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/BTU_MEAN> ;
@@ -4108,6 +4231,7 @@
   rdfs:label "British thermal unit (mean)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:mean_kg_calorie>
+  qudt:conversionMultiplier "4190.02"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:amount_of_heat> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:energy> ;
@@ -4326,6 +4450,7 @@
   rdfs:label "once liquide métrique"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:metric_horsepower>
+  qudt:conversionMultiplier "735.49875"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:power> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:power> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/HP_Metric> ;
@@ -4345,6 +4470,7 @@
   rdfs:label "pinte métrique"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:metric_ton>
+  qudt:conversionMultiplier "1000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/TON_Metric> ;
@@ -4474,6 +4600,7 @@
   rdfs:label "minute"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:mm_Hg>
+  qudt:conversionMultiplier "133.3224"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:stress> ;
@@ -4485,6 +4612,7 @@
   rdfs:label "millimeter of mercury, conventional"@en .
 
 <https://unitsml.org/unitsdb/unit/u:mm_water>
+  qudt:conversionMultiplier "9.80665"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:symbol "mmH_2O" ;
@@ -4542,6 +4670,7 @@
   rdfs:label "mole per liter"@en .
 
 <https://unitsml.org/unitsdb/unit/u:nato_mil>
+  qudt:conversionMultiplier "0.00098174770424681038701957605727"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:plane_angle> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:plane_angle> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/MIL_Angle> ;
@@ -4552,6 +4681,7 @@
   rdfs:label "mil"@en .
 
 <https://unitsml.org/unitsdb/unit/u:natural_unit_of_action>
+  qudt:conversionMultiplier "26364295441153909809/250000000000000000000000000000000000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:action> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:action> ;
   qudt:symbol "h-bar" ;
@@ -4559,6 +4689,7 @@
   rdfs:label "natural unit of action"@en .
 
 <https://unitsml.org/unitsdb/unit/u:natural_unit_of_action_in_eV_s>
+  qudt:conversionMultiplier "26364295441153909809/250000000000000000000000000000000000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:action> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:action> ;
   qudt:symbol "h-bar" ;
@@ -4566,6 +4697,7 @@
   rdfs:label "natural unit of action in eV s"@en .
 
 <https://unitsml.org/unitsdb/unit/u:natural_unit_of_energy>
+  qudt:conversionMultiplier "2046776446992112546032558299/25000000000000000000000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:energy> ;
   qudt:symbol "m_e*c^2" ;
@@ -4573,6 +4705,7 @@
   rdfs:label "natural unit of energy"@en .
 
 <https://unitsml.org/unitsdb/unit/u:natural_unit_of_energy_in_MeV>
+  qudt:conversionMultiplier "2046776446992112546032558299/25000000000000000000000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:energy> ;
   qudt:symbol "m_e*c^2" ;
@@ -4580,6 +4713,7 @@
   rdfs:label "natural unit of energy in MeV"@en .
 
 <https://unitsml.org/unitsdb/unit/u:natural_unit_of_length>
+  qudt:conversionMultiplier "26364295441153909809/68273113361381244155000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:symbol "lambda-bar_C" ;
@@ -4587,6 +4721,7 @@
   rdfs:label "natural unit of length"@en .
 
 <https://unitsml.org/unitsdb/unit/u:natural_unit_of_mass>
+  qudt:conversionMultiplier "91093837139/100000000000000000000000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:symbol "m_e" ;
@@ -4594,6 +4729,7 @@
   rdfs:label "natural unit of mass"@en .
 
 <https://unitsml.org/unitsdb/unit/u:natural_unit_of_momentum>
+  qudt:conversionMultiplier "13654622672276248831/50000000000000000000000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:momentum> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:momentum> ;
   qudt:symbol "m_e*c" ;
@@ -4601,6 +4737,7 @@
   rdfs:label "natural unit of momentum"@en .
 
 <https://unitsml.org/unitsdb/unit/u:natural_unit_of_momentum_in_MeV_per_c>
+  qudt:conversionMultiplier "13654622672276248831/50000000000000000000000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:momentum> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:momentum> ;
   qudt:symbol "m_e*c" ;
@@ -4608,6 +4745,7 @@
   rdfs:label "natural unit of momentum in MeV/c"@en .
 
 <https://unitsml.org/unitsdb/unit/u:natural_unit_of_time>
+  qudt:conversionMultiplier "26364295441153909809/20467764469921125460325582990000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:time> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:time> ;
   qudt:symbol "h-bar*(m_e*c^2)" ;
@@ -4615,6 +4753,7 @@
   rdfs:label "natural unit of time"@en .
 
 <https://unitsml.org/unitsdb/unit/u:natural_unit_of_velocity>
+  qudt:conversionMultiplier "299792458/1"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:velocity> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:velocity> ;
   qudt:symbol "c" ;
@@ -4721,6 +4860,7 @@
   rdfs:label "octave"@en .
 
 <https://unitsml.org/unitsdb/unit/u:oersted>
+  qudt:conversionMultiplier "79.577471545947667884441881686"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:magnetic_field_strength> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:magnetic_field> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/OERSTED> ;
@@ -4740,6 +4880,7 @@
   rdfs:label "ohm"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:one>
+  qudt:conversionMultiplier "1"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:logarithmic_ratio> ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:ratio_quantity> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:dynamic_friction_factor> ;
@@ -4777,6 +4918,7 @@
   rdfs:label "pH"@en .
 
 <https://unitsml.org/unitsdb/unit/u:parsec>
+  qudt:conversionMultiplier "30856775814913672.78913937957"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/PARSEC> ;
@@ -4795,6 +4937,7 @@
   rdfs:label "parts per billion"@en .
 
 <https://unitsml.org/unitsdb/unit/u:parts_per_million>
+  qudt:conversionMultiplier "0.000001"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass_mole_fraction> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass_fraction> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/PPM> ;
@@ -4848,6 +4991,7 @@
   rdfs:label "pascal to the power minus one"@en .
 
 <https://unitsml.org/unitsdb/unit/u:pennyweight>
+  qudt:conversionMultiplier "0.00155517384"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/PENNYWEIGHT> ;
@@ -4886,6 +5030,7 @@
   rdfs:label "pour dix mille"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:petro_barrel>
+  qudt:conversionMultiplier "0.158987294928"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/BBL> ;
@@ -4902,6 +5047,7 @@
   rdfs:label "phon"@en .
 
 <https://unitsml.org/unitsdb/unit/u:phot>
+  qudt:conversionMultiplier "10000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:illuminance> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:illuminance> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/PHOT> ;
@@ -4920,6 +5066,7 @@
   rdfs:label "pincée"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:poise>
+  qudt:conversionMultiplier "0.1"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:dynamic_viscosity> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:dynamic_viscosity> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/POISE> ;
@@ -4928,6 +5075,7 @@
   rdfs:label "poise"@en .
 
 <https://unitsml.org/unitsdb/unit/u:pound_force>
+  qudt:conversionMultiplier "4.4482216152605"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:force> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:force> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:weight> ;
@@ -4946,6 +5094,7 @@
   rdfs:label "pound-force per square inch"@en .
 
 <https://unitsml.org/unitsdb/unit/u:pound_mole>
+  qudt:conversionMultiplier "453.59237"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:substance_amount> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:substance_amount> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/MOL_LB> ;
@@ -4963,6 +5112,7 @@
   rdfs:label "pound per cubic foot"@en .
 
 <https://unitsml.org/unitsdb/unit/u:poundal>
+  qudt:conversionMultiplier "0.138254954376"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:force> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:force> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:weight> ;
@@ -4972,6 +5122,7 @@
   rdfs:label "poundal"@en .
 
 <https://unitsml.org/unitsdb/unit/u:printers_pica>
+  qudt:conversionMultiplier "0.004217518"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:symbol "pc" ;
@@ -4979,6 +5130,7 @@
   rdfs:label "pica (printer's)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:printers_point>
+  qudt:conversionMultiplier "0.0003514598"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/PT> ;
@@ -4987,6 +5139,7 @@
   rdfs:label "point (printer's)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:rad>
+  qudt:conversionMultiplier "0.01"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:absorbed_dose> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:absorbed_dose> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/RAD_R> ;
@@ -5037,6 +5190,7 @@
   rdfs:label "radian per second squared"@en .
 
 <https://unitsml.org/unitsdb/unit/u:relative_humidity>
+  qudt:conversionMultiplier "0.01"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:ratio_quantity> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:relative_humidity> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/PERCENT_RH> ;
@@ -5047,6 +5201,7 @@
   rdfs:label "relative humidity"@en .
 
 <https://unitsml.org/unitsdb/unit/u:rem>
+  qudt:conversionMultiplier "0.01"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:absorbed_dose> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:dose_equivalent> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/REM> ;
@@ -5067,6 +5222,7 @@
   rdfs:label "turn"@en .
 
 <https://unitsml.org/unitsdb/unit/u:rhe>
+  qudt:conversionMultiplier "10"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:fluidity> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:fluidity> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/RHE> ;
@@ -5095,6 +5251,7 @@
   rdfs:label "厘"@ja .
 
 <https://unitsml.org/unitsdb/unit/u:roentgen>
+  qudt:conversionMultiplier "0.000258"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:exposure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:exposure_x_and_gamma_rays> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/R> ;
@@ -5123,6 +5280,7 @@
   rdfs:label "mil scandinave"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:scruple>
+  qudt:conversionMultiplier "0.0012959782"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:symbol "scr (ap.)" ;
@@ -5188,6 +5346,7 @@
   rdfs:label "second to the power minus one"@en .
 
 <https://unitsml.org/unitsdb/unit/u:shake>
+  qudt:conversionMultiplier "0.00000001"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:time> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:time> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/SH> ;
@@ -5226,6 +5385,7 @@
   rdfs:label "勺"@ja .
 
 <https://unitsml.org/unitsdb/unit/u:shannon>
+  qudt:conversionMultiplier "0.6931471805599453094172321214"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:information_content> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:information_content> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/SHANNON> ;
@@ -5234,6 +5394,7 @@
   rdfs:label "shannon"@en .
 
 <https://unitsml.org/unitsdb/unit/u:short_ton>
+  qudt:conversionMultiplier "907.18474"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/TON_SHORT> ;
@@ -5243,6 +5404,7 @@
   rdfs:label "ton"@en .
 
 <https://unitsml.org/unitsdb/unit/u:sidereal_day>
+  qudt:conversionMultiplier "86164.09"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:time> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:time> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/DAY_Sidereal> ;
@@ -5253,6 +5415,7 @@
   rdfs:label "sidereal day"@en .
 
 <https://unitsml.org/unitsdb/unit/u:sidereal_hour>
+  qudt:conversionMultiplier "3590.170"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:time> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:time> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/HR_Sidereal> ;
@@ -5263,6 +5426,7 @@
   rdfs:label "sidereal hour"@en .
 
 <https://unitsml.org/unitsdb/unit/u:sidereal_minute>
+  qudt:conversionMultiplier "59.83617"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:time> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:time> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/MIN_Sidereal> ;
@@ -5273,6 +5437,7 @@
   rdfs:label "sidereal minute"@en .
 
 <https://unitsml.org/unitsdb/unit/u:sidereal_second>
+  qudt:conversionMultiplier "0.9972696"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:time> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:time> ;
   qudt:symbol "s" ;
@@ -5282,6 +5447,7 @@
   rdfs:label "sidereal second"@en .
 
 <https://unitsml.org/unitsdb/unit/u:sidereal_year>
+  qudt:conversionMultiplier "31558150"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:time> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:time> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/YR_Sidereal> ;
@@ -5314,6 +5480,7 @@
   rdfs:label "sievert"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:slug>
+  qudt:conversionMultiplier "8896443230521/609600000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/SLUG> ;
@@ -5414,6 +5581,7 @@
   rdfs:label "square yard"@en .
 
 <https://unitsml.org/unitsdb/unit/u:standard_atmosphere>
+  qudt:conversionMultiplier "101325"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:stress> ;
@@ -5433,6 +5601,7 @@
   rdfs:label "standard gravity"@en .
 
 <https://unitsml.org/unitsdb/unit/u:statampere>
+  qudt:conversionMultiplier "1/2997924580"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_current> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_current_intensity> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/A_Stat> ;
@@ -5442,6 +5611,7 @@
   rdfs:label "statampere"@en .
 
 <https://unitsml.org/unitsdb/unit/u:statcoulomb>
+  qudt:conversionMultiplier "1/2997924580"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_charge> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:amount_of_electricity> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_charge> ;
@@ -5452,6 +5622,7 @@
   rdfs:label "statcoulomb"@en .
 
 <https://unitsml.org/unitsdb/unit/u:statfarad>
+  qudt:conversionMultiplier "100000/89875517873681764"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:capacitance> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_capacitance> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/FARAD_Stat> ;
@@ -5461,6 +5632,7 @@
   rdfs:label "statfarad"@en .
 
 <https://unitsml.org/unitsdb/unit/u:stathenry>
+  qudt:conversionMultiplier "89875517873681764/100000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:inductance> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_inductance> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/H_Stat> ;
@@ -5470,6 +5642,7 @@
   rdfs:label "stathenry"@en .
 
 <https://unitsml.org/unitsdb/unit/u:statmho>
+  qudt:conversionMultiplier "100000/89875517873681764"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_conductance> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_conductance> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/MHO_Stat> ;
@@ -5479,6 +5652,7 @@
   rdfs:label "statmho"@en .
 
 <https://unitsml.org/unitsdb/unit/u:statohm>
+  qudt:conversionMultiplier "89875517873681764/100000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_resistance> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_resistance> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/OHM_Stat> ;
@@ -5488,6 +5662,7 @@
   rdfs:label "statohm"@en .
 
 <https://unitsml.org/unitsdb/unit/u:stattesla>
+  qudt:conversionMultiplier "299792458/1000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:magnetic_flux_density> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:magnetic_flux_density> ;
   qudt:symbol "statT" ;
@@ -5495,6 +5670,7 @@
   rdfs:label "stattesla"@en .
 
 <https://unitsml.org/unitsdb/unit/u:statvolt>
+  qudt:conversionMultiplier "299792458/1000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:electric_potential_difference> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_potential> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:electric_potential_difference> ;
@@ -5506,6 +5682,7 @@
   rdfs:label "statvolt"@en .
 
 <https://unitsml.org/unitsdb/unit/u:statwatt>
+  qudt:conversionMultiplier "0.0000001"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:power> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:power> ;
   qudt:symbol "statwatt" ;
@@ -5513,6 +5690,7 @@
   rdfs:label "statwatt"@en .
 
 <https://unitsml.org/unitsdb/unit/u:statweber>
+  qudt:conversionMultiplier "299792458/1000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:magnetic_flux> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:magnetic_flux> ;
   qudt:symbol "statWb" ;
@@ -5540,6 +5718,7 @@
   rdfs:label "stere"@en .
 
 <https://unitsml.org/unitsdb/unit/u:stilb>
+  qudt:conversionMultiplier "10000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:illuminance> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:luminance> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/STILB> ;
@@ -5548,6 +5727,7 @@
   rdfs:label "stilb"@en .
 
 <https://unitsml.org/unitsdb/unit/u:stokes>
+  qudt:conversionMultiplier "0.0001"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:kinematic_viscosity> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:kinematic_viscosity> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/ST> ;
@@ -5576,6 +5756,7 @@
   rdfs:label "寸"@ja .
 
 <https://unitsml.org/unitsdb/unit/u:table_btu>
+  qudt:conversionMultiplier "1055.05585262"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:amount_of_heat> ;
   qudt:symbol "Btu" ;
@@ -5585,6 +5766,7 @@
   rdfs:label "International Table Btu"@en .
 
 <https://unitsml.org/unitsdb/unit/u:table_calorie>
+  qudt:conversionMultiplier "4.1868"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:amount_of_heat> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:energy> ;
@@ -5599,6 +5781,7 @@
   rdfs:label "calorie_IT"@en .
 
 <https://unitsml.org/unitsdb/unit/u:table_kg_calorie>
+  qudt:conversionMultiplier "4186.8"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:amount_of_heat> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:energy> ;
@@ -5611,6 +5794,7 @@
   rdfs:label "kilocalorie_IT"@en .
 
 <https://unitsml.org/unitsdb/unit/u:technical_atmosphere>
+  qudt:conversionMultiplier "98066.5"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:stress> ;
@@ -5631,6 +5815,7 @@
   rdfs:label "tesla"@fr .
 
 <https://unitsml.org/unitsdb/unit/u:tex>
+  qudt:conversionMultiplier "0.000001"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:linear_density> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:linear_density> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/TEX> ;
@@ -5639,6 +5824,7 @@
   rdfs:label "tex"@en .
 
 <https://unitsml.org/unitsdb/unit/u:thermo_btu>
+  qudt:conversionMultiplier "1054.35026444"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:amount_of_heat> ;
   qudt:symbol "Btu_th" ;
@@ -5647,6 +5833,7 @@
   rdfs:label "thermochemical Btu"@en .
 
 <https://unitsml.org/unitsdb/unit/u:thermo_calorie>
+  qudt:conversionMultiplier "4.184"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:amount_of_heat> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:energy> ;
@@ -5663,6 +5850,7 @@
   rdfs:label "thermochemical calorie"@en .
 
 <https://unitsml.org/unitsdb/unit/u:thermo_kg_calorie>
+  qudt:conversionMultiplier "4184"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:amount_of_heat> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:energy> ;
@@ -5685,6 +5873,7 @@
   rdfs:label "斗"@ja .
 
 <https://unitsml.org/unitsdb/unit/u:ton_force>
+  qudt:conversionMultiplier "8896.443230521"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:force> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:force> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:weight> ;
@@ -5693,6 +5882,7 @@
   rdfs:label "ton-force (2000 lb)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:ton_refrigeration>
+  qudt:conversionMultiplier "52752792631/15000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:power> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:power> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/TON_FG> ;
@@ -5703,6 +5893,7 @@
   rdfs:label "ton of refrigeration (12 000 Btu_IT/h)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:tons_of_tnt>
+  qudt:conversionMultiplier "4184000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:energy> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/TonEnergy> ;
@@ -5712,6 +5903,7 @@
   rdfs:label "ton of TNT (energy equivalent)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:torr>
+  qudt:conversionMultiplier "101325/760"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:pressure> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:pressure> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/TORR> ;
@@ -5720,6 +5912,7 @@
   rdfs:label "torr"@en .
 
 <https://unitsml.org/unitsdb/unit/u:tropical_year>
+  qudt:conversionMultiplier "31556930"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:time> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:time> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/YR_TROPICAL> ;
@@ -5730,6 +5923,7 @@
   rdfs:label "year, tropical"@en .
 
 <https://unitsml.org/unitsdb/unit/u:troy_ounce>
+  qudt:conversionMultiplier "0.0311034768"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/OZ_TROY> ;
@@ -5740,6 +5934,7 @@
   rdfs:label "troy ounce"@en .
 
 <https://unitsml.org/unitsdb/unit/u:troy_pound>
+  qudt:conversionMultiplier "0.3732417216"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:symbol "lb" ;
@@ -5749,6 +5944,7 @@
   rdfs:label "troy pound"@en .
 
 <https://unitsml.org/unitsdb/unit/u:uk_horsepower>
+  qudt:conversionMultiplier "745.70"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:power> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:power> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/HP> ;
@@ -5757,6 +5953,7 @@
   rdfs:label "horsepower (UK)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:unified_atomic_mass_unit>
+  qudt:conversionMultiplier "166053906892/100000000000000000000000000000000000000"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/U> ;
@@ -5765,6 +5962,7 @@
   rdfs:label "unified atomic mass unit"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_acre>
+  qudt:conversionMultiplier "62726400000/15499969"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:area> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:area> ;
   qudt:symbol "ac" ;
@@ -5773,6 +5971,7 @@
   rdfs:label "acre (based on US survey foot)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_bushel>
+  qudt:conversionMultiplier "0.03523907016688"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/BU_US> ;
@@ -5782,6 +5981,7 @@
   rdfs:label "bushel (US)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_cup>
+  qudt:conversionMultiplier "0.0002365882365"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/CUP_US> ;
@@ -5791,6 +5991,7 @@
   rdfs:label "cup (US)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_dry_pint>
+  qudt:conversionMultiplier "0.0005506104713575"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:symbol "dry pt (US)" ;
@@ -5799,6 +6000,7 @@
   rdfs:label "pint"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_dry_quart>
+  qudt:conversionMultiplier "0.001101220942715"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:symbol "dry qt (US)" ;
@@ -5807,6 +6009,7 @@
   rdfs:label "quart"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_fluid_dram>
+  qudt:conversionMultiplier "0.0000036966911953125"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:symbol "fl dr" ;
@@ -5816,6 +6019,7 @@
   rdfs:label "fluid dram"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_fluid_ounce>
+  qudt:conversionMultiplier "0.0000295735295625"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:symbol "fl oz (US)" ;
@@ -5825,6 +6029,7 @@
   rdfs:label "ounce"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_gallon>
+  qudt:conversionMultiplier "0.003785411784"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:symbol "gal (US)" ;
@@ -5833,6 +6038,7 @@
   rdfs:label "gallon (US)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_gill>
+  qudt:conversionMultiplier "0.00011829411825"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/GI_US> ;
@@ -5842,6 +6048,7 @@
   rdfs:label "gill (US)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_label_cup>
+  qudt:conversionMultiplier "0.00024"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:symbol "cup" ;
@@ -5850,6 +6057,7 @@
   rdfs:label "cup (FDA)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_label_fluid_ounce>
+  qudt:conversionMultiplier "0.00003"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:symbol "fl oz (US label)" ;
@@ -5859,6 +6067,7 @@
   rdfs:label "ounce"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_label_ounce>
+  qudt:conversionMultiplier "0.028"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:mass> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:mass> ;
   qudt:symbol "oz (US label)" ;
@@ -5867,6 +6076,7 @@
   rdfs:label "ounce (FDA)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_label_tablespoon>
+  qudt:conversionMultiplier "0.000015"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:symbol "tbsp" ;
@@ -5874,6 +6084,7 @@
   rdfs:label "tablespoon (FDA)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_label_teaspoon>
+  qudt:conversionMultiplier "0.000005"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:symbol "tsp" ;
@@ -5882,6 +6093,7 @@
   rdfs:label "teaspoon (FDA)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_minim>
+  qudt:conversionMultiplier "0.000000061611519921875"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:symbol "min" ;
@@ -5889,6 +6101,7 @@
   rdfs:label "minim"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_peck>
+  qudt:conversionMultiplier "0.00880976754172"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:symbol "pk" ;
@@ -5896,6 +6109,7 @@
   rdfs:label "peck"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_pint>
+  qudt:conversionMultiplier "0.000473176473"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:symbol "liq pint (US)" ;
@@ -5904,6 +6118,7 @@
   rdfs:label "pint"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_quart>
+  qudt:conversionMultiplier "0.000946352946"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:symbol "liq qt (US)" ;
@@ -5921,6 +6136,7 @@
   rdfs:label "acre-foot (based on US survey foot)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_survey_chain>
+  qudt:conversionMultiplier "79200/3937"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/CHAIN_US> ;
@@ -5932,6 +6148,7 @@
   rdfs:label "surveyors chain"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_survey_fathom>
+  qudt:conversionMultiplier "7200/3937"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:symbol "fath" ;
@@ -5940,6 +6157,7 @@
   rdfs:label "fathom (based on US survey foot)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_survey_foot>
+  qudt:conversionMultiplier "1200/3937"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/FT_US> ;
@@ -5950,6 +6168,7 @@
   rdfs:label "survey foot"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_survey_furlong>
+  qudt:conversionMultiplier "792000/3937"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:symbol "fur" ;
@@ -5958,6 +6177,7 @@
   rdfs:label "furlong (based on US survey foot)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_survey_inch>
+  qudt:conversionMultiplier "100/3937"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:symbol "in" ;
@@ -5966,6 +6186,7 @@
   rdfs:label "inch (based on US survey foot)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_survey_link>
+  qudt:conversionMultiplier "792/3937"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:symbol "lnk" ;
@@ -5976,6 +6197,7 @@
   rdfs:label "surveyors link"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_survey_mile>
+  qudt:conversionMultiplier "6336000/3937"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/MI_US> ;
@@ -5986,6 +6208,7 @@
   rdfs:label "survey mile"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_survey_rod>
+  qudt:conversionMultiplier "19800/3937"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:symbol "rd" ;
@@ -5994,6 +6217,7 @@
   rdfs:label "rod (based on US survey foot)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_survey_yard>
+  qudt:conversionMultiplier "3600/3937"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:length> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:length> ;
   qudt:symbol "yd" ;
@@ -6002,6 +6226,7 @@
   rdfs:label "yard (based on US survey foot)"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_tablespoon>
+  qudt:conversionMultiplier "0.00001478676478125"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/TBSP> ;
@@ -6010,6 +6235,7 @@
   rdfs:label "tablespoon"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_teaspoon>
+  qudt:conversionMultiplier "0.00000492892159375"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:volume> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:volume> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/TSP> ;
@@ -6018,6 +6244,7 @@
   rdfs:label "teaspoon"@en .
 
 <https://unitsml.org/unitsdb/unit/u:us_therm>
+  qudt:conversionMultiplier "105480400"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:energy> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:amount_of_heat> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:energy> ;
@@ -6061,6 +6288,7 @@
   rdfs:label "volt per meter"@en .
 
 <https://unitsml.org/unitsdb/unit/u:water_horsepower>
+  qudt:conversionMultiplier "746.043"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:power> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:power> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/HP_H2O> ;
@@ -6188,6 +6416,7 @@
   rdfs:label "yard"@en .
 
 <https://unitsml.org/unitsdb/unit/u:year_365>
+  qudt:conversionMultiplier "31557600"^^xsd:decimal ;
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:time> ;
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:time> ;
   qudt:informativeReference <http://qudt.org/vocab/unit/YR> ;

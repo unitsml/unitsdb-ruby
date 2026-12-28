@@ -20,6 +20,7 @@ module Unitsdb
     attribute :root_units, RootUnitReference, collection: true
     attribute :references, ExternalReference, collection: true
     attribute :canonical_conversion, CanonicalConversion
+    attribute :logarithmic_conversion, LogarithmicConversion
     attribute :scale_reference, ScaleReference
   end
 

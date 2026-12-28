@@ -81,6 +81,7 @@ module Unitsdb
   autoload :ExternalReference, "unitsdb/external_reference"
   autoload :RootUnitReference, "unitsdb/root_unit_reference"
   autoload :CanonicalConversion, "unitsdb/canonical_conversion"
+  autoload :LogarithmicConversion, "unitsdb/logarithmic_conversion"
   autoload :SiDerivedBase, "unitsdb/si_derived_base"
   autoload :DimensionDetails, "unitsdb/dimension_details"
 
@@ -146,6 +147,7 @@ module Unitsdb
     ExternalReference
     RootUnitReference
     CanonicalConversion
+    LogarithmicConversion
     SiDerivedBase
     DimensionDetails
     Dimension

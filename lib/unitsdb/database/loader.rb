@@ -28,10 +28,11 @@ module Unitsdb
 
       DATABASE_FILES = REQUIRED_DATABASE_FILES.merge(OPTIONAL_DATABASE_FILES).freeze
 
-      SUPPORTED_SCHEMA_VERSIONS = %w[2.0.0 2.1.0 2.2.0].freeze
+      SUPPORTED_SCHEMA_VERSIONS = %w[2.0.0 2.1.0 2.2.0 2.3.0].freeze
 
       # Transitional: 2.1.0 adds optional canonical_conversion/operations
-      # fields only — 2.0.0 data remains valid.
+      # fields only — 2.0.0 data remains valid. 2.3.0 adds the optional
+      # logarithmic_conversion field only — older data remains valid.
       SUPPORTED_SCHEMA_VERSION = SUPPORTED_SCHEMA_VERSIONS.last
 
       def self.load(dir_path)

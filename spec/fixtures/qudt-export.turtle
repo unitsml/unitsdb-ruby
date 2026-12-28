@@ -592,11 +592,11 @@
   rdf:type qudt:DimensionVector ;
   rdfs:label "wavenumber"@en .
 
-<https://unitsml.org/unitsdb/provenance/2.2.9>
+<https://unitsml.org/unitsdb/provenance/2.2.10>
   <http://schema.org/schemaVersion> "2.3.0" ;
-  <http://schema.org/version> "2.2.9" ;
+  <http://schema.org/version> "2.2.10" ;
   rdf:type prov:Entity ;
-  rdfs:label "UnitsDB 2.2.9 (schema 2.3.0)"@en .
+  rdfs:label "UnitsDB 2.2.10 (schema 2.3.0)"@en .
 
 <https://unitsml.org/unitsdb/quantitykind/q:ITS-90_temperature_celsius>
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:temperature> ;

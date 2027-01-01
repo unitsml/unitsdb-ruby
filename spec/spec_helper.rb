@@ -24,6 +24,11 @@ end
 
 require "canon"
 
+# units.yaml is a trusted register that legitimately exceeds Canon's default
+# untrusted-input node limit of 10,000 nodes (498 units with references as of
+# UnitsDB v2.2.13; the full collection round-trip compares the whole file).
+Canon::Config.instance.yaml.diff.max_node_count = 100_000
+
 # Define a helper method for capturing standard output/error
 def capture_output
   original_stdout = $stdout

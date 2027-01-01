@@ -613,11 +613,11 @@
   rdf:type qudt:DimensionVector ;
   rdfs:label "wavenumber"@en .
 
-<https://unitsml.org/unitsdb/provenance/2.2.13>
+<https://unitsml.org/unitsdb/provenance/2.2.14>
   <http://schema.org/schemaVersion> "2.3.0" ;
-  <http://schema.org/version> "2.2.13" ;
+  <http://schema.org/version> "2.2.14" ;
   rdf:type prov:Entity ;
-  rdfs:label "UnitsDB 2.2.13 (schema 2.3.0)"@en .
+  rdfs:label "UnitsDB 2.2.14 (schema 2.3.0)"@en .
 
 <https://unitsml.org/unitsdb/quantitykind/q:ITS-90_temperature_celsius>
   qudt:hasDimensionVector <https://unitsml.org/unitsdb/dimensionvector/d:temperature> ;
@@ -5136,6 +5136,8 @@
   qudt:informativeReference <http://qudt.org/vocab/unit/MIN> ;
   qudt:informativeReference <http://si-digital-framework.org/SI/units/minute> ;
   qudt:informativeReference <https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf> ;
+  qudt:symbol "'" ;
+  qudt:symbol "'" ;
   qudt:symbol "min" ;
   rdf:type qudt:Unit ;
   rdfs:label "minute"@en ;
@@ -6047,6 +6049,8 @@
   qudt:informativeReference <http://si-digital-framework.org/SI/units/second> ;
   qudt:informativeReference <http://si-digital-framework.org/SI/units/second2018> ;
   qudt:informativeReference <https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf> ;
+  qudt:symbol "\"" ;
+  qudt:symbol "\"" ;
   qudt:symbol "s" ;
   rdf:type qudt:Unit ;
   rdfs:label "second"@en ;
@@ -6060,6 +6064,8 @@
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:time_constant> ;
   qudt:informativeReference <http://si-digital-framework.org/SI/units/second1960> ;
   qudt:informativeReference <https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf> ;
+  qudt:symbol "\"" ;
+  qudt:symbol "\"" ;
   qudt:symbol "s" ;
   rdf:type qudt:Unit ;
   rdfs:label "second (1960)"@en .
@@ -6072,6 +6078,8 @@
   qudt:hasQuantityKind <https://unitsml.org/unitsdb/quantitykind/q:time_constant> ;
   qudt:informativeReference <http://si-digital-framework.org/SI/units/second1967> ;
   qudt:informativeReference <https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf> ;
+  qudt:symbol "\"" ;
+  qudt:symbol "\"" ;
   qudt:symbol "s" ;
   rdf:type qudt:Unit ;
   rdfs:label "second (1967)"@en .
